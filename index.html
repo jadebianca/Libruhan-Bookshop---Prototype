@@ -1,9 +1,9 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en" class="h-full">
  <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Libruhan Bookstore Management System</title>
+  <title>Libruhan Book Shop Management System</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
   <script src="/_sdk/element_sdk.js"></script>
@@ -50,54 +50,45 @@ tailwind.config = {
   <style>body { box-sizing: border-box; }</style>
  </head>
  <body class="h-full bg-navy-950 text-gray-200">
-  <div id="app" class="h-full w-full flex flex-col overflow-auto">
-   <!-- LOGIN PAGE -->
+  <div id="app" class="h-full w-full flex flex-col overflow-auto"><!-- LOGIN PAGE -->
    <div id="login-page" class="h-full w-full flex items-center justify-center" style="background: linear-gradient(135deg, #030614 0%, #0f1d52 50%, #060c24 100%);">
     <div class="w-full max-w-md mx-4 fade-in">
      <div class="text-center mb-8">
-      <div class="w-20 h-20 mx-auto mb-4 flex items-center justify-center">
-       <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvqnl39sNNgsEJvPfnAvVEBTZ8xNdPWImcYKfRLcaJ2A&amp;s=10" alt="Libruhan Logo" class="w-20 h-20 object-contain rounded-2xl" loading="lazy">
+      <div class="w-20 h-20 mx-auto mb-4 flex items-center justify-center"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvqnl39sNNgsEJvPfnAvVEBTZ8xNdPWImcYKfRLcaJ2A&amp;s=10" alt="Libruhan Logo" class="w-20 h-20 object-contain rounded-2xl" loading="lazy">
       </div>
       <h1 id="login-store-name" class="font-display text-3xl font-bold text-white mb-1">Libruhan Book Shop</h1>
       <p id="login-tagline" class="text-gold-400 text-sm tracking-widest uppercase">Management System</p>
      </div>
      <div class="bg-navy-900/80 backdrop-blur rounded-2xl p-8 border border-navy-700/50 shadow-2xl">
-      <div class="mb-6">
-       <label class="block text-xs font-medium text-gray-400 mb-2 uppercase tracking-wider">Username</label> <input id="login-user" type="text" class="w-full bg-navy-800 border border-navy-600 rounded-xl px-4 py-3 text-white placeholder-gray-500" placeholder="Enter username">
+      <div class="mb-6"><label class="block text-xs font-medium text-gray-400 mb-2 uppercase tracking-wider">Select Role</label> <select id="login-role" class="w-full bg-navy-800 border border-navy-600 rounded-xl px-4 py-3 text-white"> <option value="owner">Owner</option> <option value="staff">Staff</option> </select>
       </div>
-      <div class="mb-6">
-       <label class="block text-xs font-medium text-gray-400 mb-2 uppercase tracking-wider">Password</label> <input id="login-pass" type="password" class="w-full bg-navy-800 border border-navy-600 rounded-xl px-4 py-3 text-white placeholder-gray-500" placeholder="Enter password">
+      <div class="mb-6"><label class="block text-xs font-medium text-gray-400 mb-2 uppercase tracking-wider">Username</label> <input id="login-user" type="text" class="w-full bg-navy-800 border border-navy-600 rounded-xl px-4 py-3 text-white placeholder-gray-500" placeholder="Enter username">
+      </div>
+      <div class="mb-6"><label class="block text-xs font-medium text-gray-400 mb-2 uppercase tracking-wider">Password</label> <input id="login-pass" type="password" class="w-full bg-navy-800 border border-navy-600 rounded-xl px-4 py-3 text-white placeholder-gray-500" placeholder="Enter password">
       </div>
       <div id="login-error" class="hidden text-red-400 text-sm mb-4 text-center"></div><button id="login-btn" class="w-full btn-gold rounded-xl px-4 py-3 font-semibold text-lg" onclick="handleLogin()"> Sign In </button>
-      <p class="text-center text-gray-500 text-xs mt-4">Demo: owner/owner123 or staff/staff123</p>
+      <p class="text-center text-gray-500 text-xs mt-4">Demo: owner123 or staff123</p>
      </div>
     </div>
    </div><!-- MAIN APP -->
-   <div id="main-app" class="hidden h-full w-full flex flex-col">
-    <!-- Top Bar -->
+   <div id="main-app" class="hidden h-full w-full flex flex-col"><!-- Top Bar -->
     <header class="flex-shrink-0 bg-navy-900 border-b border-navy-700/50 px-4 py-3 flex items-center justify-between">
-     <div class="flex items-center gap-3">
-      <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-navy-800"><i data-lucide="menu" class="w-5 h-5"></i></button>
-      <div class="w-8 h-8 flex items-center justify-center">
-       <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvqnl39sNNgsEJvPfnAvVEBTZ8xNdPWImcYKfRLcaJ2A&amp;s=10" alt="Libruhan Logo" class="w-8 h-8 object-contain rounded-lg" loading="lazy">
+     <div class="flex items-center gap-3"><button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-navy-800"><i data-lucide="menu" class="w-5 h-5"></i></button>
+      <div class="w-8 h-8 flex items-center justify-center"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvqnl39sNNgsEJvPfnAvVEBTZ8xNdPWImcYKfRLcaJ2A&amp;s=10" alt="Libruhan Logo" class="w-8 h-8 object-contain rounded-lg" loading="lazy">
       </div>
       <div>
        <h1 id="header-store-name" class="font-display text-lg font-bold text-white leading-tight">Libruhan Book Shop</h1>
       </div>
      </div>
-     <div class="flex items-center gap-3">
-      <span id="user-badge" class="hidden sm:inline-flex items-center gap-1.5 bg-navy-800 rounded-full px-3 py-1 text-xs"> <i data-lucide="user" class="w-3 h-3 text-gold-400"></i> <span id="user-badge-text"></span> </span> <button onclick="handleLogout()" class="p-2 rounded-lg hover:bg-navy-800 text-gray-400 hover:text-red-400 transition-colors"> <i data-lucide="log-out" class="w-5 h-5"></i> </button>
+     <div class="flex items-center gap-3"><span id="user-badge" class="hidden sm:inline-flex items-center gap-1.5 bg-navy-800 rounded-full px-3 py-1 text-xs"> <i data-lucide="user" class="w-3 h-3 text-gold-400"></i> <span id="user-badge-text"></span> </span> <button onclick="handleLogout()" class="p-2 rounded-lg hover:bg-navy-800 text-gray-400 hover:text-red-400 transition-colors"> <i data-lucide="log-out" class="w-5 h-5"></i> </button>
      </div>
     </header>
-    <div class="flex flex-1 overflow-hidden">
-     <!-- Sidebar -->
+    <div class="flex flex-1 overflow-hidden"><!-- Sidebar -->
      <nav id="sidebar" class="flex-shrink-0 w-56 bg-navy-900/50 border-r border-navy-700/30 hidden lg:flex flex-col py-4 overflow-y-auto">
-      <div class="px-3 space-y-1">
-       <button onclick="navigateTo('books')" class="sidebar-item active w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium" data-page="books"> <i data-lucide="library" class="w-4 h-4"></i> Book Management </button> <button onclick="navigateTo('pos')" class="sidebar-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-gray-400" data-page="pos"> <i data-lucide="shopping-cart" class="w-4 h-4"></i> Point of Sale </button> <button onclick="navigateTo('reports')" class="sidebar-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-gray-400" data-page="reports"> <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Reports </button>
+      <div class="px-3 space-y-1"><button onclick="navigateTo('books')" class="sidebar-item active w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium" data-page="books"> <i data-lucide="library" class="w-4 h-4"></i> Book Management </button> <button onclick="navigateTo('pos')" class="sidebar-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-gray-400" data-page="pos"> <i data-lucide="shopping-cart" class="w-4 h-4"></i> Point of Sale </button> <button onclick="navigateTo('reports')" class="sidebar-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-gray-400" data-page="reports"> <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Reports </button>
       </div>
      </nav><!-- Main Content -->
-     <main id="main-content" class="flex-1 overflow-y-auto p-4 sm:p-6">
-      <!-- BOOK MANAGEMENT PAGE -->
+     <main id="main-content" class="flex-1 overflow-y-auto p-4 sm:p-6"><!-- BOOK MANAGEMENT PAGE -->
       <div id="page-books" class="page-content fade-in">
        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
@@ -105,8 +96,7 @@ tailwind.config = {
          <p class="text-gray-400 text-sm mt-1">Manage your book catalog</p>
         </div>
         <div class="flex items-center gap-3">
-         <div class="relative flex-1 sm:flex-none">
-          <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500"></i> <input id="book-search" type="text" class="bg-navy-800 border border-navy-600 rounded-xl pl-10 pr-4 py-2 text-sm w-full sm:w-64 text-white placeholder-gray-500" placeholder="Search books..." oninput="renderBooks()">
+         <div class="relative flex-1 sm:flex-none"><i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500"></i> <input id="book-search" type="text" class="bg-navy-800 border border-navy-600 rounded-xl pl-10 pr-4 py-2 text-sm w-full sm:w-64 text-white placeholder-gray-500" placeholder="Search books..." oninput="renderBooks()">
          </div><button id="add-book-btn" onclick="showBookModal()" class="btn-gold rounded-xl px-4 py-2 text-sm font-semibold flex items-center gap-2 whitespace-nowrap"> <i data-lucide="plus" class="w-4 h-4"></i> Add Book </button>
         </div>
        </div>
@@ -129,15 +119,18 @@ tailwind.config = {
         </div>
        </div>
        <div class="bg-navy-900/60 rounded-2xl border border-navy-700/30 overflow-hidden">
-        <div class="overflow-x-auto">
+        <div class="px-6 py-4 border-b border-navy-700/30">
+         <h3 class="font-display text-lg font-bold text-white">Book Inventory</h3>
+        </div>
+        <div class="overflow-x-auto" style="scrollbar-width: thin; scrollbar-color: #1a2a6c #0a1338;">
          <table class="w-full text-sm">
           <thead>
            <tr class="bg-navy-800/80 text-left">
             <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Title</th>
-            <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider hidden sm:table-cell">Author</th>
-            <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider hidden md:table-cell">Genre</th>
+            <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Author</th>
+            <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">ISBN</th>
             <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Price</th>
-            <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider hidden lg:table-cell">ISBN</th>
+            <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Stock</th>
             <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Status</th>
             <th id="book-actions-th" class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Actions</th>
            </tr>
@@ -156,12 +149,10 @@ tailwind.config = {
         <h2 class="font-display text-2xl font-bold text-white">Point of Sale</h2>
         <p class="text-gray-400 text-sm mt-1">Process customer transactions</p>
        </div>
-       <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <!-- Product Selection -->
+       <div class="grid grid-cols-1 lg:grid-cols-3 gap-4"><!-- Product Selection -->
         <div class="lg:col-span-2 bg-navy-900/60 rounded-2xl border border-navy-700/30 p-4">
          <div class="flex items-center gap-3 mb-4">
-          <div class="relative flex-1">
-           <i data-lucide="scan-line" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500"></i> <input id="pos-barcode" type="text" class="w-full bg-navy-800 border border-navy-600 rounded-xl pl-10 pr-10 py-2.5 text-sm text-white placeholder-gray-500" placeholder="Scan barcode or search book..." oninput="searchPosBooks()">
+          <div class="relative flex-1"><i data-lucide="scan-line" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500"></i> <input id="pos-barcode" type="text" class="w-full bg-navy-800 border border-navy-600 rounded-xl pl-10 pr-10 py-2.5 text-sm text-white placeholder-gray-500" placeholder="Scan barcode or search book..." oninput="searchPosBooks()">
           </div><button onclick="openBarcodeScannerForPOS()" class="btn-primary rounded-xl px-3 py-2.5 text-sm font-semibold flex items-center gap-1 text-white"> <i data-lucide="camera" class="w-4 h-4"></i> </button>
          </div>
          <div id="pos-search-results" class="space-y-2 max-h-48 overflow-y-auto mb-4 hidden"></div>
@@ -175,22 +166,26 @@ tailwind.config = {
         <div class="bg-navy-900/60 rounded-2xl border border-navy-700/30 p-4 flex flex-col">
          <h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4">Order Summary</h3>
          <div class="flex-1 space-y-3">
-          <div class="flex justify-between text-sm"><span class="text-gray-400">Subtotal</span><span id="pos-subtotal" class="text-white font-medium">₱0.00</span>
+          <div class="flex justify-between text-sm">
+           <span class="text-gray-400">Subtotal</span><span id="pos-subtotal" class="text-white font-medium">₱0.00</span>
           </div>
-          <div class="flex justify-between text-sm"><span class="text-gray-400">Discount</span><span id="pos-discount" class="text-green-400 font-medium">-₱0.00</span>
+          <div class="flex justify-between text-sm">
+           <span class="text-gray-400">Discount</span><span id="pos-discount" class="text-green-400 font-medium">-₱0.00</span>
           </div>
-          <div class="border-t border-navy-700/50 pt-3 flex justify-between"><span class="text-white font-semibold">Total</span><span id="pos-total" class="text-gold-400 font-bold text-xl">₱0.00</span>
+          <div class="border-t border-navy-700/50 pt-3 flex justify-between">
+           <span class="text-white font-semibold">Total</span><span id="pos-total" class="text-gold-400 font-bold text-xl">₱0.00</span>
           </div>
          </div>
          <div class="mt-4 space-y-3">
-          <div>
-           <label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Payment Method</label> <select id="pos-payment" class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3 py-2 text-sm text-white" onchange="toggleCashInput()"> <option value="Cash">Cash</option> <option value="Card">Card</option> <option value="GCash">GCash</option> </select>
+          <div><label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Payment Method</label> <select id="pos-payment" class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3 py-2 text-sm text-white" onchange="toggleCashInput()"> <option value="GCash">GCash/BPI</option> <option value="Cash">Cash</option> <option value="Card">Card</option> </select>
           </div>
           <div id="cash-input-group" class="hidden space-y-3">
-           <div><label class="block text-xs text-gray-400 mb-2 uppercase tracking-wider">Cash Given (₱)</label> <input id="cash-given" type="number" step="0.01" min="0" class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3 py-2 text-sm text-white placeholder-gray-500" placeholder="0.00" oninput="calculateChange()">
+           <div>
+            <label class="block text-xs text-gray-400 mb-2 uppercase tracking-wider">Cash Given (₱)</label> <input id="cash-given" type="number" step="0.01" min="0" class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3 py-2 text-sm text-white placeholder-gray-500" placeholder="0.00" oninput="calculateChange()">
            </div>
            <div class="bg-navy-800/50 rounded-xl p-3 border border-navy-700/30">
-            <div class="flex justify-between text-xs mb-2"><span class="text-gray-400">Change</span><span id="change-display" class="text-gold-400 font-semibold">₱0.00</span>
+            <div class="flex justify-between text-xs mb-2">
+             <span class="text-gray-400">Change</span><span id="change-display" class="text-gold-400 font-semibold">₱0.00</span>
             </div>
             <div class="text-xs text-gray-500 italic" id="change-warning"></div>
            </div>
@@ -206,12 +201,11 @@ tailwind.config = {
          <p class="text-gray-400 text-sm mt-1">Insights and analytics</p>
         </div><button onclick="printReport()" class="btn-primary rounded-xl px-4 py-2 text-sm font-semibold flex items-center gap-2 text-white"> <i data-lucide="printer" class="w-4 h-4"></i> Print Report </button>
        </div><!-- Report Tabs -->
-       <div class="flex gap-2 mb-6 overflow-x-auto pb-2">
-        <button onclick="switchReportTab('inventory-report')" class="report-tab active whitespace-nowrap bg-gold-500 text-navy-950 rounded-xl px-4 py-2 text-sm font-semibold">Inventory Report</button> <button onclick="switchReportTab('sales-category')" class="report-tab whitespace-nowrap bg-navy-800 text-gray-400 rounded-xl px-4 py-2 text-sm font-semibold hover:bg-navy-700">Sales by Category</button> <button onclick="switchReportTab('top-selling')" class="report-tab whitespace-nowrap bg-navy-800 text-gray-400 rounded-xl px-4 py-2 text-sm font-semibold hover:bg-navy-700">Top Selling</button> <button onclick="switchReportTab('low-stock')" class="report-tab whitespace-nowrap bg-navy-800 text-gray-400 rounded-xl px-4 py-2 text-sm font-semibold hover:bg-navy-700">Low Stock</button> <button onclick="switchReportTab('transactions')" class="report-tab whitespace-nowrap bg-navy-800 text-gray-400 rounded-xl px-4 py-2 text-sm font-semibold hover:bg-navy-700">Transactions</button>
+       <div class="flex gap-2 mb-6 overflow-x-auto pb-2"><button onclick="switchReportTab('inventory-report')" class="report-tab active whitespace-nowrap bg-gold-500 text-navy-950 rounded-xl px-4 py-2 text-sm font-semibold">Inventory Report</button> <button onclick="switchReportTab('sales-category')" class="report-tab whitespace-nowrap bg-navy-800 text-gray-400 rounded-xl px-4 py-2 text-sm font-semibold hover:bg-navy-700">Sales by Category</button> <button onclick="switchReportTab('top-selling')" class="report-tab whitespace-nowrap bg-navy-800 text-gray-400 rounded-xl px-4 py-2 text-sm font-semibold hover:bg-navy-700">Top Selling</button> <button onclick="switchReportTab('low-stock')" class="report-tab whitespace-nowrap bg-navy-800 text-gray-400 rounded-xl px-4 py-2 text-sm font-semibold hover:bg-navy-700">Low Stock</button> <button onclick="switchReportTab('transactions')" class="report-tab whitespace-nowrap bg-navy-800 text-gray-400 rounded-xl px-4 py-2 text-sm font-semibold hover:bg-navy-700">Transactions</button>
        </div>
        <div id="report-content" class="bg-navy-900/60 rounded-2xl border border-navy-700/30 overflow-hidden">
-        <div id="report-financial-summary" class="report-section"></div>
-        <div id="report-inventory-report" class="report-section hidden"></div>
+        <div id="report-financial-summary" class="report-section hidden"></div>
+        <div id="report-inventory-report" class="report-section"></div>
         <div id="report-sales-category" class="report-section hidden"></div>
         <div id="report-top-selling" class="report-section hidden"></div>
         <div id="report-low-stock" class="report-section hidden"></div>
@@ -226,39 +220,41 @@ tailwind.config = {
      <div class="flex items-center justify-between mb-6">
       <h3 id="book-modal-title" class="font-display text-xl font-bold text-white">Add New Book</h3><button onclick="closeBookModal()" class="p-2 rounded-lg hover:bg-navy-800 text-gray-400"><i data-lucide="x" class="w-5 h-5"></i></button>
      </div>
-     <form id="book-form" onsubmit="return false;">
-      <input type="hidden" id="book-edit-id">
+     <form id="book-form" onsubmit="return false;"><input type="hidden" id="book-edit-id">
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-       <div class="sm:col-span-2"><label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Title *</label><input id="bf-title" required class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3 py-2 text-sm text-white placeholder-gray-500" placeholder="Book title">
-       </div>
-       <div><label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Author *</label><input id="bf-author" required class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3 py-2 text-sm text-white placeholder-gray-500" placeholder="Author name">
-       </div>
-       <div><label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Genre *</label> <select id="bf-genre" required class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3 py-2 text-sm text-white"> <option value="">Select genre</option> <option>Thriller</option><option>Adult Fiction</option><option>Assorted</option> <option>Small Kids PPB</option><option>Best Seller</option><option>Bundle Set</option> <option>Kids Paperback</option><option>Brand New</option><option>Romance</option> <option>Non-Fiction</option><option>Self-Help</option><option>Mystery</option> </select>
-       </div>
-       <div class="mb-4">
-        <label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">ISBN</label><input id="bf-isbn" class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3 py-2 text-sm text-white placeholder-gray-500" placeholder="978-...">
-       </div>
-       <div><label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Publisher</label><input id="bf-publisher" class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3 py-2 text-sm text-white placeholder-gray-500" placeholder="Publisher name">
-       </div>
-       <div><label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Price (₱) *</label><input id="bf-price" type="number" step="0.01" min="0" required class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3 py-2 text-sm text-white placeholder-gray-500" placeholder="0.00">
-       </div>
-       <div><label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Sale Price (₱)</label><input id="bf-sale-price" type="number" step="0.01" min="0" class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3 py-2 text-sm text-white placeholder-gray-500" placeholder="0.00">
-       </div>
-       <div><label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Current Stock</label><input id="bf-current-stock" type="number" min="0" class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3 py-2 text-sm text-white placeholder-gray-500" placeholder="0" value="0">
-       </div>
-       <div class="sm:col-span-2 flex items-center gap-2">
-        <input type="checkbox" id="bf-on-sale" class="w-4 h-4 rounded accent-gold-500"> <label for="bf-on-sale" class="text-sm text-gray-300">Mark as On Sale</label>
-       </div>
        <div class="sm:col-span-2">
-        <label class="block text-xs text-gray-400 mb-2 uppercase tracking-wider">Generated Barcode Preview</label>
+        <label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Title *</label><input id="bf-title" required class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3 py-2 text-sm text-white placeholder-gray-500" placeholder="Book title">
+       </div>
+       <div>
+        <label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Author *</label><input id="bf-author" required class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3 py-2 text-sm text-white placeholder-gray-500" placeholder="Author name">
+       </div>
+       <div>
+        <label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Genre *</label> <select id="bf-genre" required class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3 py-2 text-sm text-white"> <option value="">Select genre</option> <option>Thriller</option><option>Adult Fiction</option><option>Assorted</option> <option>Small Kids PPB</option><option>Best Seller</option><option>Bundle Set</option> <option>Kids Paperback</option><option>Brand New</option><option>Romance</option> <option>Non-Fiction</option><option>Self-Help</option><option>Mystery</option> </select>
+       </div>
+       <div class="mb-4"><label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">ISBN</label><input id="bf-isbn" class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3 py-2 text-sm text-white placeholder-gray-500" placeholder="978-...">
+       </div>
+       <div>
+        <label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Publisher</label><input id="bf-publisher" class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3 py-2 text-sm text-white placeholder-gray-500" placeholder="Publisher name">
+       </div>
+       <div>
+        <label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Price (₱) *</label><input id="bf-price" type="number" step="0.01" min="0" required class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3 py-2 text-sm text-white placeholder-gray-500" placeholder="0.00">
+       </div>
+       <div>
+        <label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Sale Price (₱)</label><input id="bf-sale-price" type="number" step="0.01" min="0" class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3 py-2 text-sm text-white placeholder-gray-500" placeholder="0.00">
+       </div>
+       <div>
+        <label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Current Stock</label><input id="bf-current-stock" type="number" min="0" class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3 py-2 text-sm text-white placeholder-gray-500" placeholder="0" value="0">
+       </div>
+       <div class="sm:col-span-2 flex items-center gap-2"><input type="checkbox" id="bf-on-sale" class="w-4 h-4 rounded accent-gold-500"> <label for="bf-on-sale" class="text-sm text-gray-300">Mark as On Sale</label>
+       </div>
+       <div class="sm:col-span-2"><label class="block text-xs text-gray-400 mb-2 uppercase tracking-wider">Generated Barcode Preview</label>
         <div class="bg-navy-800 rounded-xl p-3 flex items-center justify-center">
          <svg id="book-barcode-preview" class="max-w-full h-auto"></svg>
         </div>
         <p class="text-xs text-gray-500 mt-2">Barcode is generated from ISBN. Leave blank for auto-generated barcode.</p>
        </div>
       </div>
-      <div class="flex gap-3 mt-6">
-       <button type="button" onclick="closeBookModal()" class="flex-1 bg-navy-800 hover:bg-navy-700 rounded-xl px-4 py-2.5 text-sm font-semibold text-gray-300 transition-colors">Cancel</button> <button type="submit" id="book-save-btn" onclick="saveBook()" class="flex-1 btn-gold rounded-xl px-4 py-2.5 text-sm font-semibold">Save Book</button>
+      <div class="flex gap-3 mt-6"><button type="button" onclick="closeBookModal()" class="flex-1 bg-navy-800 hover:bg-navy-700 rounded-xl px-4 py-2.5 text-sm font-semibold text-gray-300 transition-colors">Cancel</button> <button type="submit" id="book-save-btn" onclick="saveBook()" class="flex-1 btn-gold rounded-xl px-4 py-2.5 text-sm font-semibold">Save Book</button>
       </div>
      </form>
     </div>
@@ -268,17 +264,13 @@ tailwind.config = {
      <div class="flex items-center justify-between mb-6">
       <h3 id="inv-modal-title" class="font-display text-xl font-bold text-white">Opening Inventory</h3><button onclick="closeInvModal()" class="p-2 rounded-lg hover:bg-navy-800 text-gray-400"><i data-lucide="x" class="w-5 h-5"></i></button>
      </div>
-     <div class="mb-4">
-      <label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Select Book or Scan Barcode</label>
-      <div class="flex gap-2">
-       <select id="inv-book-select" class="flex-1 bg-navy-800 border border-navy-600 rounded-xl px-3 py-2 text-sm text-white"> <option value="">Choose a book</option> </select> <button onclick="openBarcodeScannerForInventory()" class="btn-primary rounded-xl px-3 py-2 text-sm font-semibold flex items-center gap-1 text-white"> <i data-lucide="scan-line" class="w-4 h-4"></i> </button>
+     <div class="mb-4"><label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Select Book or Scan Barcode</label>
+      <div class="flex gap-2"><select id="inv-book-select" class="flex-1 bg-navy-800 border border-navy-600 rounded-xl px-3 py-2 text-sm text-white"> <option value="">Choose a book</option> </select> <button onclick="openBarcodeScannerForInventory()" class="btn-primary rounded-xl px-3 py-2 text-sm font-semibold flex items-center gap-1 text-white"> <i data-lucide="scan-line" class="w-4 h-4"></i> </button>
       </div>
      </div>
-     <div class="mb-4">
-      <label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Quantity</label> <input id="inv-qty" type="number" min="1" class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3 py-2 text-sm text-white placeholder-gray-500" placeholder="Enter quantity" value="1">
+     <div class="mb-4"><label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Quantity</label> <input id="inv-qty" type="number" min="1" class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3 py-2 text-sm text-white placeholder-gray-500" placeholder="Enter quantity" value="1">
      </div>
-     <div class="flex gap-3">
-      <button onclick="closeInvModal()" class="flex-1 bg-navy-800 hover:bg-navy-700 rounded-xl px-4 py-2.5 text-sm font-semibold text-gray-300 transition-colors">Cancel</button> <button id="inv-save-btn" onclick="saveInventory()" class="flex-1 btn-gold rounded-xl px-4 py-2.5 text-sm font-semibold">Save</button>
+     <div class="flex gap-3"><button onclick="closeInvModal()" class="flex-1 bg-navy-800 hover:bg-navy-700 rounded-xl px-4 py-2.5 text-sm font-semibold text-gray-300 transition-colors">Cancel</button> <button id="inv-save-btn" onclick="saveInventory()" class="flex-1 btn-gold rounded-xl px-4 py-2.5 text-sm font-semibold">Save</button>
      </div>
     </div>
    </div><!-- RECEIPT MODAL -->
@@ -289,13 +281,11 @@ tailwind.config = {
    </div><!-- DELETE CONFIRM -->
    <div id="delete-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(3,6,20,0.8);">
     <div class="bg-navy-900 rounded-2xl border border-navy-700/50 w-full max-w-sm p-6 fade-in text-center">
-     <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-red-500/10 flex items-center justify-center">
-      <i data-lucide="trash-2" class="w-7 h-7 text-red-400"></i>
+     <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-red-500/10 flex items-center justify-center"><i data-lucide="trash-2" class="w-7 h-7 text-red-400"></i>
      </div>
      <h3 class="font-display text-lg font-bold text-white mb-2">Delete Book?</h3>
      <p class="text-gray-400 text-sm mb-6">This action cannot be undone.</p>
-     <div class="flex gap-3">
-      <button onclick="closeDeleteModal()" class="flex-1 bg-navy-800 hover:bg-navy-700 rounded-xl px-4 py-2.5 text-sm font-semibold text-gray-300 transition-colors">Cancel</button> <button id="confirm-delete-btn" class="flex-1 bg-red-500 hover:bg-red-600 rounded-xl px-4 py-2.5 text-sm font-semibold text-white transition-colors">Delete</button>
+     <div class="flex gap-3"><button onclick="closeDeleteModal()" class="flex-1 bg-navy-800 hover:bg-navy-700 rounded-xl px-4 py-2.5 text-sm font-semibold text-gray-300 transition-colors">Cancel</button> <button id="confirm-delete-btn" class="flex-1 bg-red-500 hover:bg-red-600 rounded-xl px-4 py-2.5 text-sm font-semibold text-white transition-colors">Delete</button>
      </div>
     </div>
    </div><!-- BARCODE SCANNER MODAL -->
@@ -430,21 +420,22 @@ async function seedSampleBook() {
 
 // ===== AUTH =====
 function handleLogin() {
-  const user = document.getElementById('login-user').value.trim().toLowerCase();
+  const role = document.getElementById('login-role').value;
+  const user = document.getElementById('login-user').value.trim();
   const pass = document.getElementById('login-pass').value;
   const errEl = document.getElementById('login-error');
 
-  if (USERS[user] && (pass === USERS[user].pass)) {
-    const role = user; // role is determined by username
-    currentUser = { role, name: USERS[user].name };
+  if (!user) { errEl.textContent = 'Please enter a username'; errEl.classList.remove('hidden'); return; }
+  if (USERS[role] && (pass === USERS[role].pass)) {
+    currentUser = { role, name: USERS[role].name, username: user };
     document.getElementById('login-page').classList.add('hidden');
     document.getElementById('main-app').classList.remove('hidden');
-    document.getElementById('user-badge-text').textContent = `${currentUser.name} (${role})`;
+    document.getElementById('user-badge-text').textContent = `${user} (${role})`;
     refreshCurrentPage();
     lucide.createIcons();
     errEl.classList.add('hidden');
   } else {
-    errEl.textContent = 'Invalid credentials. Try again.';
+    errEl.textContent = 'Invalid password. Try again.';
     errEl.classList.remove('hidden');
   }
 }
@@ -453,6 +444,7 @@ function handleLogout() {
   currentUser = null;
   document.getElementById('main-app').classList.add('hidden');
   document.getElementById('login-page').classList.remove('hidden');
+  document.getElementById('login-user').value = '';
   document.getElementById('login-pass').value = '';
 }
 
@@ -707,22 +699,24 @@ function renderBooks() {
   }
 
   tbody.innerHTML = filtered.map(b => {
+    const stock = b.current_stock || 0;
+    const stockStatus = stock <= 0 ? 'Out of Stock' : stock <= 10 ? 'Low Stock' : 'In Stock';
+    const stockStatusColor = stock <= 0 ? 'text-red-400 bg-red-500/20' : stock <= 10 ? 'text-yellow-400 bg-yellow-500/20' : 'text-green-400 bg-green-500/20';
+    
     const deleteBtn = isOwner ? `<button onclick="confirmDeleteBook('${b.__backendId}')" class="p-1.5 rounded-lg hover:bg-red-500/20 text-red-400 hover:text-red-300 transition-colors" title="Delete book"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : '';
     const actions = `<button onclick="editBook('${b.__backendId}')" class="p-1.5 rounded-lg hover:bg-gold-500/20 text-gold-400 hover:text-gold-300 transition-colors" title="Edit book details"><i data-lucide="pencil" class="w-4 h-4"></i></button>${deleteBtn}`;
+    
     return `
     <tr class="border-t border-navy-700/20 hover:bg-navy-800/30 transition-colors">
-      <td class="px-4 py-3">
-        <div class="font-medium text-white text-sm">${esc(b.title)}</div>
-        <div class="text-xs text-gray-500 sm:hidden">${esc(b.author)}</div>
-      </td>
-      <td class="px-4 py-3 text-sm text-gray-300 hidden sm:table-cell">${esc(b.author)}</td>
-      <td class="px-4 py-3 hidden md:table-cell"><span class="text-xs bg-navy-700 rounded-full px-2 py-0.5 text-gray-300">${esc(b.genre)}</span></td>
-      <td class="px-4 py-3 text-sm">
+      <td class="px-4 py-3 whitespace-nowrap font-medium text-white text-sm">${esc(b.title)}</td>
+      <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-300">${esc(b.author)}</td>
+      <td class="px-4 py-3 whitespace-nowrap text-xs text-gray-400 font-mono">${esc(b.isbn || b.barcode)}</td>
+      <td class="px-4 py-3 whitespace-nowrap text-sm">
         ${b.on_sale ? `<span class="line-through text-gray-500">₱${(b.price||0).toFixed(2)}</span> <span class="text-gold-400 font-semibold">₱${(b.sale_price||0).toFixed(2)}</span>` : `<span class="text-white font-medium">₱${(b.price||0).toFixed(2)}</span>`}
       </td>
-      <td class="px-4 py-3 text-xs text-gray-400 hidden lg:table-cell font-mono">${esc(b.isbn || b.barcode)}</td>
-      <td class="px-4 py-3">${b.on_sale ? '<span class="text-xs bg-gold-500/20 text-gold-400 rounded-full px-2 py-0.5 font-medium">Sale</span>' : '<span class="text-xs bg-navy-700 text-gray-400 rounded-full px-2 py-0.5">Regular</span>'}</td>
-      <td class="px-4 py-3">
+      <td class="px-4 py-3 whitespace-nowrap text-sm font-semibold text-white">${stock}</td>
+      <td class="px-4 py-3 whitespace-nowrap"><span class="text-xs rounded-full px-2 py-0.5 font-medium ${stockStatusColor}">${stockStatus}</span></td>
+      <td class="px-4 py-3 whitespace-nowrap">
         <div class="flex gap-1">
           ${actions}
         </div>
@@ -963,11 +957,15 @@ function printReceipt() {
 
 // ===== REPORTS =====
 function switchReportTab(tab) {
-  document.querySelectorAll('.report-tab').forEach(b => { b.classList.remove('bg-gold-500', 'text-navy-950'); b.classList.add('bg-navy-800', 'text-gray-400'); });
-  event.target.classList.remove('bg-navy-800', 'text-gray-400');
-  event.target.classList.add('bg-gold-500', 'text-navy-950');
+  document.querySelectorAll('.report-tab').forEach(b => { 
+    b.classList.remove('bg-gold-500', 'text-navy-950'); 
+    b.classList.add('bg-navy-800', 'text-gray-400', 'hover:bg-navy-700'); 
+  });
+  document.querySelector(`[onclick*="'${tab}'"]`).classList.remove('bg-navy-800', 'text-gray-400', 'hover:bg-navy-700');
+  document.querySelector(`[onclick*="'${tab}'"]`).classList.add('bg-gold-500', 'text-navy-950');
   document.querySelectorAll('.report-section').forEach(s => s.classList.add('hidden'));
   document.getElementById('report-' + tab).classList.remove('hidden');
+  renderReports();
 }
 
 function renderReports() {
@@ -1049,28 +1047,41 @@ function renderFinancialSummary() {
 }
 
 function renderInventoryReport() {
-  const inv = getInventory();
   const books = getBooks();
+  const txs = getTransactions();
+  
+  // Build map of books with their sales data
+  let totalStock = 0, lowStockCount = 0, outOfStockCount = 0;
   const bookMap = {};
   
-  // Build map of books with their current stock from Books Management
-  let totalStock = 0, lowStockCount = 0, outOfStockCount = 0;
   books.forEach(b => {
-    const stock = b.current_stock || 0;
-    totalStock += stock;
-    if (stock <= 0) outOfStockCount++;
-    else if (stock <= 10) lowStockCount++;
+    const currentStock = b.current_stock || 0;
+    totalStock += currentStock;
+    if (currentStock <= 0) outOfStockCount++;
+    else if (currentStock <= 10) lowStockCount++;
     
-    const bookInv = inv.find(i => i.book_id === b.__backendId);
-    const remaining = bookInv ? (bookInv.opening_stock || 0) + (bookInv.restocked || 0) - (bookInv.sold || 0) : 0;
+    // Calculate items sold from transactions
+    let soldItems = 0;
+    txs.forEach(t => {
+      try {
+        JSON.parse(t.items_json || '[]').forEach(item => {
+          if (item.title === b.title) {
+            soldItems += item.qty;
+          }
+        });
+      } catch(e) {}
+    });
+    
+    // Opening stock = current stock + sold items
+    const openingStock = currentStock + soldItems;
+    const remaining = currentStock;
+    
     bookMap[b.__backendId] = {
       title: b.title,
-      genre: b.genre || 'Uncategorized',
-      opening: bookInv ? (bookInv.opening_stock || 0) : 0,
-      restocked: bookInv ? (bookInv.restocked || 0) : 0,
-      sold: bookInv ? (bookInv.sold || 0) : 0,
-      remaining,
-      currentStock: stock
+      openingStock: openingStock,
+      sold: soldItems,
+      remaining: remaining,
+      currentStock: currentStock
     };
   });
   
@@ -1099,23 +1110,19 @@ function renderInventoryReport() {
         </div>
       </div>
       <h3 class="font-display text-lg font-bold text-white mb-4">Daily Inventory Tracking</h3>
-      <table class="w-full text-sm"><thead><tr class="bg-navy-800/80 text-left">
-        <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase">Book Title</th>
-        <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase text-center hidden sm:table-cell">Genre</th>
-        <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase text-center">Opening Stock</th>
-        <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase text-center">Restocked</th>
-        <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase text-center">Items Sold</th>
-        <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase text-center">Remaining</th>
-        <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase text-center hidden lg:table-cell">Current Stock</th>
-      </tr></thead><tbody>${Object.entries(bookMap).map(([id, b]) => `<tr class="border-t border-navy-700/20 hover:bg-navy-800/30">
-        <td class="px-4 py-3 font-medium text-white">${esc(b.title)}</td>
-        <td class="px-4 py-3 text-center text-xs text-gray-400 hidden sm:table-cell">${esc(b.genre)}</td>
-        <td class="px-4 py-3 text-center">${b.opening}</td>
-        <td class="px-4 py-3 text-center text-blue-400">${b.restocked}</td>
-        <td class="px-4 py-3 text-center text-gold-400">${b.sold}</td>
-        <td class="px-4 py-3 text-center font-semibold ${b.remaining <= 0 ? 'text-red-400' : 'text-green-400'}">${b.remaining}</td>
-        <td class="px-4 py-3 text-center hidden lg:table-cell font-semibold ${b.currentStock <= 0 ? 'text-red-400' : b.currentStock <= 10 ? 'text-yellow-400' : 'text-green-400'}">${b.currentStock}</td>
-      </tr>`).join('')}</tbody></table>
+      <div class="overflow-x-auto" style="scrollbar-width: thin; scrollbar-color: #1a2a6c #0a1338;">
+        <table class="w-full text-sm"><thead><tr class="bg-navy-800/80 text-left">
+          <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase">Book Title</th>
+          <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase text-center">Opening Stock</th>
+          <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase text-center">Items Sold</th>
+          <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase text-center">Remaining</th>
+        </tr></thead><tbody>${Object.entries(bookMap).map(([id, b]) => `<tr class="border-t border-navy-700/20 hover:bg-navy-800/30">
+          <td class="px-4 py-3 font-medium text-white">${esc(b.title)}</td>
+          <td class="px-4 py-3 text-center font-semibold text-blue-400">${b.openingStock}</td>
+          <td class="px-4 py-3 text-center font-semibold text-gold-400">${b.sold}</td>
+          <td class="px-4 py-3 text-center font-semibold ${b.remaining <= 0 ? 'text-red-400' : b.remaining <= 10 ? 'text-yellow-400' : 'text-green-400'}">${b.remaining}</td>
+        </tr>`).join('')}</tbody></table>
+      </div>
     </div>
   `;
 }
@@ -1224,5 +1231,5 @@ function esc(s) { const d = document.createElement('div'); d.textContent = s || 
 // Init icons
 lucide.createIcons();
 </script>
- <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9f38c692f5a9bc46',t:'MTc3NzQwNzcxMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9f392acfb7abbc46',t:'MTc3NzQxMTgxNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
