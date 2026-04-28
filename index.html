@@ -1,0 +1,1228 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Libruhan Bookstore Management System</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Playfair+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        navy: { 50:'#f0f3ff', 100:'#e0e7ff', 200:'#c2cfff', 300:'#8fa2f7', 400:'#5b6dee', 500:'#3b4fd4', 600:'#1a2a6c', 700:'#0f1d52', 800:'#0a1338', 900:'#060c24', 950:'#030614' },
+        gold: { 50:'#fffbeb', 100:'#fef3c7', 200:'#fde68a', 300:'#fcd34d', 400:'#fbbf24', 500:'#f59e0b', 600:'#d97706' }
+      }
+    }
+  }
+}
+</script>
+  <style>
+  * { font-family: 'DM Sans', sans-serif; }
+  .font-display { font-family: 'Playfair Display', serif; }
+  html, body { height: 100%; margin: 0; }
+  .fade-in { animation: fadeIn 0.3s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+  .sidebar-item { transition: all 0.2s ease; }
+  .sidebar-item:hover, .sidebar-item.active { background: rgba(251,191,36,0.15); color: #fbbf24; }
+  .card-hover { transition: all 0.2s ease; }
+  .card-hover:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #0a1338; }
+  ::-webkit-scrollbar-thumb { background: #1a2a6c; border-radius: 3px; }
+  .toast { animation: slideIn 0.3s ease, fadeOut 0.3s ease 2.7s; }
+  @keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+  @keyframes fadeOut { to { opacity: 0; } }
+  input:focus, select:focus, textarea:focus { outline: none; box-shadow: 0 0 0 2px rgba(251,191,36,0.4); }
+  .btn-primary { background: linear-gradient(135deg, #1a2a6c, #3b4fd4); transition: all 0.2s; }
+  .btn-primary:hover { background: linear-gradient(135deg, #0f1d52, #1a2a6c); }
+  .btn-gold { background: linear-gradient(135deg, #f59e0b, #d97706); color: #060c24; transition: all 0.2s; }
+  .btn-gold:hover { background: linear-gradient(135deg, #d97706, #b45309); }
+  .stat-card { background: linear-gradient(135deg, #0f1d52 0%, #1a2a6c 100%); }
+  table th { position: sticky; top: 0; z-index: 2; }
+</style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full bg-navy-950 text-gray-200">
+  <div id="app" class="h-full w-full flex flex-col overflow-auto">
+   <!-- LOGIN PAGE -->
+   <div id="login-page" class="h-full w-full flex items-center justify-center" style="background: linear-gradient(135deg, #030614 0%, #0f1d52 50%, #060c24 100%);">
+    <div class="w-full max-w-md mx-4 fade-in">
+     <div class="text-center mb-8">
+      <div class="w-20 h-20 mx-auto mb-4 flex items-center justify-center">
+       <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvqnl39sNNgsEJvPfnAvVEBTZ8xNdPWImcYKfRLcaJ2A&amp;s=10" alt="Libruhan Logo" class="w-20 h-20 object-contain rounded-2xl" loading="lazy">
+      </div>
+      <h1 id="login-store-name" class="font-display text-3xl font-bold text-white mb-1">Libruhan Book Shop</h1>
+      <p id="login-tagline" class="text-gold-400 text-sm tracking-widest uppercase">Management System</p>
+     </div>
+     <div class="bg-navy-900/80 backdrop-blur rounded-2xl p-8 border border-navy-700/50 shadow-2xl">
+      <div class="mb-6">
+       <label class="block text-xs font-medium text-gray-400 mb-2 uppercase tracking-wider">Username</label> <input id="login-user" type="text" class="w-full bg-navy-800 border border-navy-600 rounded-xl px-4 py-3 text-white placeholder-gray-500" placeholder="Enter username">
+      </div>
+      <div class="mb-6">
+       <label class="block text-xs font-medium text-gray-400 mb-2 uppercase tracking-wider">Password</label> <input id="login-pass" type="password" class="w-full bg-navy-800 border border-navy-600 rounded-xl px-4 py-3 text-white placeholder-gray-500" placeholder="Enter password">
+      </div>
+      <div id="login-error" class="hidden text-red-400 text-sm mb-4 text-center"></div><button id="login-btn" class="w-full btn-gold rounded-xl px-4 py-3 font-semibold text-lg" onclick="handleLogin()"> Sign In </button>
+      <p class="text-center text-gray-500 text-xs mt-4">Demo: owner/owner123 or staff/staff123</p>
+     </div>
+    </div>
+   </div><!-- MAIN APP -->
+   <div id="main-app" class="hidden h-full w-full flex flex-col">
+    <!-- Top Bar -->
+    <header class="flex-shrink-0 bg-navy-900 border-b border-navy-700/50 px-4 py-3 flex items-center justify-between">
+     <div class="flex items-center gap-3">
+      <button onclick="toggleSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-navy-800"><i data-lucide="menu" class="w-5 h-5"></i></button>
+      <div class="w-8 h-8 flex items-center justify-center">
+       <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSvqnl39sNNgsEJvPfnAvVEBTZ8xNdPWImcYKfRLcaJ2A&amp;s=10" alt="Libruhan Logo" class="w-8 h-8 object-contain rounded-lg" loading="lazy">
+      </div>
+      <div>
+       <h1 id="header-store-name" class="font-display text-lg font-bold text-white leading-tight">Libruhan Book Shop</h1>
+      </div>
+     </div>
+     <div class="flex items-center gap-3">
+      <span id="user-badge" class="hidden sm:inline-flex items-center gap-1.5 bg-navy-800 rounded-full px-3 py-1 text-xs"> <i data-lucide="user" class="w-3 h-3 text-gold-400"></i> <span id="user-badge-text"></span> </span> <button onclick="handleLogout()" class="p-2 rounded-lg hover:bg-navy-800 text-gray-400 hover:text-red-400 transition-colors"> <i data-lucide="log-out" class="w-5 h-5"></i> </button>
+     </div>
+    </header>
+    <div class="flex flex-1 overflow-hidden">
+     <!-- Sidebar -->
+     <nav id="sidebar" class="flex-shrink-0 w-56 bg-navy-900/50 border-r border-navy-700/30 hidden lg:flex flex-col py-4 overflow-y-auto">
+      <div class="px-3 space-y-1">
+       <button onclick="navigateTo('books')" class="sidebar-item active w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium" data-page="books"> <i data-lucide="library" class="w-4 h-4"></i> Book Management </button> <button onclick="navigateTo('pos')" class="sidebar-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-gray-400" data-page="pos"> <i data-lucide="shopping-cart" class="w-4 h-4"></i> Point of Sale </button> <button onclick="navigateTo('reports')" class="sidebar-item w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-gray-400" data-page="reports"> <i data-lucide="bar-chart-3" class="w-4 h-4"></i> Reports </button>
+      </div>
+     </nav><!-- Main Content -->
+     <main id="main-content" class="flex-1 overflow-y-auto p-4 sm:p-6">
+      <!-- BOOK MANAGEMENT PAGE -->
+      <div id="page-books" class="page-content fade-in">
+       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+         <h2 class="font-display text-2xl font-bold text-white">Book Management</h2>
+         <p class="text-gray-400 text-sm mt-1">Manage your book catalog</p>
+        </div>
+        <div class="flex items-center gap-3">
+         <div class="relative flex-1 sm:flex-none">
+          <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500"></i> <input id="book-search" type="text" class="bg-navy-800 border border-navy-600 rounded-xl pl-10 pr-4 py-2 text-sm w-full sm:w-64 text-white placeholder-gray-500" placeholder="Search books..." oninput="renderBooks()">
+         </div><button id="add-book-btn" onclick="showBookModal()" class="btn-gold rounded-xl px-4 py-2 text-sm font-semibold flex items-center gap-2 whitespace-nowrap"> <i data-lucide="plus" class="w-4 h-4"></i> Add Book </button>
+        </div>
+       </div>
+       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+        <div class="stat-card rounded-xl p-4 border border-navy-600/30">
+         <p class="text-gray-400 text-xs uppercase tracking-wider">Total Books</p>
+         <p id="stat-total-books" class="text-2xl font-bold text-white mt-1">0</p>
+        </div>
+        <div class="stat-card rounded-xl p-4 border border-navy-600/30">
+         <p class="text-gray-400 text-xs uppercase tracking-wider">On Sale</p>
+         <p id="stat-on-sale" class="text-2xl font-bold text-gold-400 mt-1">0</p>
+        </div>
+        <div class="stat-card rounded-xl p-4 border border-navy-600/30">
+         <p class="text-gray-400 text-xs uppercase tracking-wider">Genres</p>
+         <p id="stat-genres" class="text-2xl font-bold text-white mt-1">0</p>
+        </div>
+        <div class="stat-card rounded-xl p-4 border border-navy-600/30">
+         <p class="text-gray-400 text-xs uppercase tracking-wider">Avg Price</p>
+         <p id="stat-avg-price" class="text-2xl font-bold text-white mt-1">₱0</p>
+        </div>
+       </div>
+       <div class="bg-navy-900/60 rounded-2xl border border-navy-700/30 overflow-hidden">
+        <div class="overflow-x-auto">
+         <table class="w-full text-sm">
+          <thead>
+           <tr class="bg-navy-800/80 text-left">
+            <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Title</th>
+            <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider hidden sm:table-cell">Author</th>
+            <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider hidden md:table-cell">Genre</th>
+            <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Price</th>
+            <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider hidden lg:table-cell">ISBN</th>
+            <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Status</th>
+            <th id="book-actions-th" class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase tracking-wider">Actions</th>
+           </tr>
+          </thead>
+          <tbody id="books-table-body">
+           <tr>
+            <td colspan="7" class="px-4 py-12 text-center text-gray-500">No books yet. Add your first book!</td>
+           </tr>
+          </tbody>
+         </table>
+        </div>
+       </div>
+      </div><!-- POS PAGE -->
+      <div id="page-pos" class="page-content hidden fade-in">
+       <div class="mb-6">
+        <h2 class="font-display text-2xl font-bold text-white">Point of Sale</h2>
+        <p class="text-gray-400 text-sm mt-1">Process customer transactions</p>
+       </div>
+       <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <!-- Product Selection -->
+        <div class="lg:col-span-2 bg-navy-900/60 rounded-2xl border border-navy-700/30 p-4">
+         <div class="flex items-center gap-3 mb-4">
+          <div class="relative flex-1">
+           <i data-lucide="scan-line" class="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500"></i> <input id="pos-barcode" type="text" class="w-full bg-navy-800 border border-navy-600 rounded-xl pl-10 pr-10 py-2.5 text-sm text-white placeholder-gray-500" placeholder="Scan barcode or search book..." oninput="searchPosBooks()">
+          </div><button onclick="openBarcodeScannerForPOS()" class="btn-primary rounded-xl px-3 py-2.5 text-sm font-semibold flex items-center gap-1 text-white"> <i data-lucide="camera" class="w-4 h-4"></i> </button>
+         </div>
+         <div id="pos-search-results" class="space-y-2 max-h-48 overflow-y-auto mb-4 hidden"></div>
+         <h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-3">Cart Items</h3>
+         <div id="pos-cart" class="space-y-2 min-h-[100px]">
+          <div class="text-center text-gray-500 py-8 text-sm">
+           Scan a barcode or search to add items
+          </div>
+         </div>
+        </div><!-- Checkout Panel -->
+        <div class="bg-navy-900/60 rounded-2xl border border-navy-700/30 p-4 flex flex-col">
+         <h3 class="text-sm font-semibold text-gray-400 uppercase tracking-wider mb-4">Order Summary</h3>
+         <div class="flex-1 space-y-3">
+          <div class="flex justify-between text-sm"><span class="text-gray-400">Subtotal</span><span id="pos-subtotal" class="text-white font-medium">₱0.00</span>
+          </div>
+          <div class="flex justify-between text-sm"><span class="text-gray-400">Discount</span><span id="pos-discount" class="text-green-400 font-medium">-₱0.00</span>
+          </div>
+          <div class="border-t border-navy-700/50 pt-3 flex justify-between"><span class="text-white font-semibold">Total</span><span id="pos-total" class="text-gold-400 font-bold text-xl">₱0.00</span>
+          </div>
+         </div>
+         <div class="mt-4 space-y-3">
+          <div>
+           <label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Payment Method</label> <select id="pos-payment" class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3 py-2 text-sm text-white" onchange="toggleCashInput()"> <option value="Cash">Cash</option> <option value="Card">Card</option> <option value="GCash">GCash</option> </select>
+          </div>
+          <div id="cash-input-group" class="hidden space-y-3">
+           <div><label class="block text-xs text-gray-400 mb-2 uppercase tracking-wider">Cash Given (₱)</label> <input id="cash-given" type="number" step="0.01" min="0" class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3 py-2 text-sm text-white placeholder-gray-500" placeholder="0.00" oninput="calculateChange()">
+           </div>
+           <div class="bg-navy-800/50 rounded-xl p-3 border border-navy-700/30">
+            <div class="flex justify-between text-xs mb-2"><span class="text-gray-400">Change</span><span id="change-display" class="text-gold-400 font-semibold">₱0.00</span>
+            </div>
+            <div class="text-xs text-gray-500 italic" id="change-warning"></div>
+           </div>
+          </div><button onclick="processCheckout()" class="w-full btn-gold rounded-xl px-4 py-3 font-semibold flex items-center justify-center gap-2"> <i data-lucide="check-circle" class="w-4 h-4"></i> Checkout </button>
+         </div>
+        </div>
+       </div>
+      </div><!-- REPORTS PAGE -->
+      <div id="page-reports" class="page-content hidden fade-in">
+       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+         <h2 class="font-display text-2xl font-bold text-white">Reports</h2>
+         <p class="text-gray-400 text-sm mt-1">Insights and analytics</p>
+        </div><button onclick="printReport()" class="btn-primary rounded-xl px-4 py-2 text-sm font-semibold flex items-center gap-2 text-white"> <i data-lucide="printer" class="w-4 h-4"></i> Print Report </button>
+       </div><!-- Report Tabs -->
+       <div class="flex gap-2 mb-6 overflow-x-auto pb-2">
+        <button onclick="switchReportTab('inventory-report')" class="report-tab active whitespace-nowrap bg-gold-500 text-navy-950 rounded-xl px-4 py-2 text-sm font-semibold">Inventory Report</button> <button onclick="switchReportTab('sales-category')" class="report-tab whitespace-nowrap bg-navy-800 text-gray-400 rounded-xl px-4 py-2 text-sm font-semibold hover:bg-navy-700">Sales by Category</button> <button onclick="switchReportTab('top-selling')" class="report-tab whitespace-nowrap bg-navy-800 text-gray-400 rounded-xl px-4 py-2 text-sm font-semibold hover:bg-navy-700">Top Selling</button> <button onclick="switchReportTab('low-stock')" class="report-tab whitespace-nowrap bg-navy-800 text-gray-400 rounded-xl px-4 py-2 text-sm font-semibold hover:bg-navy-700">Low Stock</button> <button onclick="switchReportTab('transactions')" class="report-tab whitespace-nowrap bg-navy-800 text-gray-400 rounded-xl px-4 py-2 text-sm font-semibold hover:bg-navy-700">Transactions</button>
+       </div>
+       <div id="report-content" class="bg-navy-900/60 rounded-2xl border border-navy-700/30 overflow-hidden">
+        <div id="report-financial-summary" class="report-section"></div>
+        <div id="report-inventory-report" class="report-section hidden"></div>
+        <div id="report-sales-category" class="report-section hidden"></div>
+        <div id="report-top-selling" class="report-section hidden"></div>
+        <div id="report-low-stock" class="report-section hidden"></div>
+        <div id="report-transactions" class="report-section hidden"></div>
+       </div>
+      </div>
+     </main>
+    </div>
+   </div><!-- BOOK MODAL -->
+   <div id="book-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(3,6,20,0.8);">
+    <div class="bg-navy-900 rounded-2xl border border-navy-700/50 w-full max-w-lg max-h-[90%] overflow-y-auto p-6 fade-in">
+     <div class="flex items-center justify-between mb-6">
+      <h3 id="book-modal-title" class="font-display text-xl font-bold text-white">Add New Book</h3><button onclick="closeBookModal()" class="p-2 rounded-lg hover:bg-navy-800 text-gray-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+     </div>
+     <form id="book-form" onsubmit="return false;">
+      <input type="hidden" id="book-edit-id">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+       <div class="sm:col-span-2"><label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Title *</label><input id="bf-title" required class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3 py-2 text-sm text-white placeholder-gray-500" placeholder="Book title">
+       </div>
+       <div><label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Author *</label><input id="bf-author" required class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3 py-2 text-sm text-white placeholder-gray-500" placeholder="Author name">
+       </div>
+       <div><label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Genre *</label> <select id="bf-genre" required class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3 py-2 text-sm text-white"> <option value="">Select genre</option> <option>Thriller</option><option>Adult Fiction</option><option>Assorted</option> <option>Small Kids PPB</option><option>Best Seller</option><option>Bundle Set</option> <option>Kids Paperback</option><option>Brand New</option><option>Romance</option> <option>Non-Fiction</option><option>Self-Help</option><option>Mystery</option> </select>
+       </div>
+       <div class="mb-4">
+        <label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">ISBN</label><input id="bf-isbn" class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3 py-2 text-sm text-white placeholder-gray-500" placeholder="978-...">
+       </div>
+       <div><label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Publisher</label><input id="bf-publisher" class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3 py-2 text-sm text-white placeholder-gray-500" placeholder="Publisher name">
+       </div>
+       <div><label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Price (₱) *</label><input id="bf-price" type="number" step="0.01" min="0" required class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3 py-2 text-sm text-white placeholder-gray-500" placeholder="0.00">
+       </div>
+       <div><label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Sale Price (₱)</label><input id="bf-sale-price" type="number" step="0.01" min="0" class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3 py-2 text-sm text-white placeholder-gray-500" placeholder="0.00">
+       </div>
+       <div><label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Current Stock</label><input id="bf-current-stock" type="number" min="0" class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3 py-2 text-sm text-white placeholder-gray-500" placeholder="0" value="0">
+       </div>
+       <div class="sm:col-span-2 flex items-center gap-2">
+        <input type="checkbox" id="bf-on-sale" class="w-4 h-4 rounded accent-gold-500"> <label for="bf-on-sale" class="text-sm text-gray-300">Mark as On Sale</label>
+       </div>
+       <div class="sm:col-span-2">
+        <label class="block text-xs text-gray-400 mb-2 uppercase tracking-wider">Generated Barcode Preview</label>
+        <div class="bg-navy-800 rounded-xl p-3 flex items-center justify-center">
+         <svg id="book-barcode-preview" class="max-w-full h-auto"></svg>
+        </div>
+        <p class="text-xs text-gray-500 mt-2">Barcode is generated from ISBN. Leave blank for auto-generated barcode.</p>
+       </div>
+      </div>
+      <div class="flex gap-3 mt-6">
+       <button type="button" onclick="closeBookModal()" class="flex-1 bg-navy-800 hover:bg-navy-700 rounded-xl px-4 py-2.5 text-sm font-semibold text-gray-300 transition-colors">Cancel</button> <button type="submit" id="book-save-btn" onclick="saveBook()" class="flex-1 btn-gold rounded-xl px-4 py-2.5 text-sm font-semibold">Save Book</button>
+      </div>
+     </form>
+    </div>
+   </div><!-- INVENTORY MODAL -->
+   <div id="inv-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(3,6,20,0.8);">
+    <div class="bg-navy-900 rounded-2xl border border-navy-700/50 w-full max-w-md max-h-[90%] overflow-y-auto p-6 fade-in">
+     <div class="flex items-center justify-between mb-6">
+      <h3 id="inv-modal-title" class="font-display text-xl font-bold text-white">Opening Inventory</h3><button onclick="closeInvModal()" class="p-2 rounded-lg hover:bg-navy-800 text-gray-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+     </div>
+     <div class="mb-4">
+      <label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Select Book or Scan Barcode</label>
+      <div class="flex gap-2">
+       <select id="inv-book-select" class="flex-1 bg-navy-800 border border-navy-600 rounded-xl px-3 py-2 text-sm text-white"> <option value="">Choose a book</option> </select> <button onclick="openBarcodeScannerForInventory()" class="btn-primary rounded-xl px-3 py-2 text-sm font-semibold flex items-center gap-1 text-white"> <i data-lucide="scan-line" class="w-4 h-4"></i> </button>
+      </div>
+     </div>
+     <div class="mb-4">
+      <label class="block text-xs text-gray-400 mb-1 uppercase tracking-wider">Quantity</label> <input id="inv-qty" type="number" min="1" class="w-full bg-navy-800 border border-navy-600 rounded-xl px-3 py-2 text-sm text-white placeholder-gray-500" placeholder="Enter quantity" value="1">
+     </div>
+     <div class="flex gap-3">
+      <button onclick="closeInvModal()" class="flex-1 bg-navy-800 hover:bg-navy-700 rounded-xl px-4 py-2.5 text-sm font-semibold text-gray-300 transition-colors">Cancel</button> <button id="inv-save-btn" onclick="saveInventory()" class="flex-1 btn-gold rounded-xl px-4 py-2.5 text-sm font-semibold">Save</button>
+     </div>
+    </div>
+   </div><!-- RECEIPT MODAL -->
+   <div id="receipt-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(3,6,20,0.8);">
+    <div class="bg-white text-gray-900 rounded-2xl w-full max-w-sm max-h-[90%] overflow-y-auto p-6 fade-in">
+     <div id="receipt-content" class="text-center"></div><button onclick="document.getElementById('receipt-modal').classList.add('hidden')" class="w-full mt-4 bg-navy-900 text-white rounded-xl px-4 py-2.5 text-sm font-semibold hover:bg-navy-800 transition-colors">Close</button>
+    </div>
+   </div><!-- DELETE CONFIRM -->
+   <div id="delete-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(3,6,20,0.8);">
+    <div class="bg-navy-900 rounded-2xl border border-navy-700/50 w-full max-w-sm p-6 fade-in text-center">
+     <div class="w-14 h-14 mx-auto mb-4 rounded-full bg-red-500/10 flex items-center justify-center">
+      <i data-lucide="trash-2" class="w-7 h-7 text-red-400"></i>
+     </div>
+     <h3 class="font-display text-lg font-bold text-white mb-2">Delete Book?</h3>
+     <p class="text-gray-400 text-sm mb-6">This action cannot be undone.</p>
+     <div class="flex gap-3">
+      <button onclick="closeDeleteModal()" class="flex-1 bg-navy-800 hover:bg-navy-700 rounded-xl px-4 py-2.5 text-sm font-semibold text-gray-300 transition-colors">Cancel</button> <button id="confirm-delete-btn" class="flex-1 bg-red-500 hover:bg-red-600 rounded-xl px-4 py-2.5 text-sm font-semibold text-white transition-colors">Delete</button>
+     </div>
+    </div>
+   </div><!-- BARCODE SCANNER MODAL -->
+   <div id="barcode-scanner-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4" style="background:rgba(3,6,20,0.9);">
+    <div class="bg-navy-900 rounded-2xl border border-navy-700/50 w-full max-w-md max-h-[90%] overflow-y-auto p-6 fade-in">
+     <div class="flex items-center justify-between mb-4">
+      <h3 class="font-display text-xl font-bold text-white">Scan Barcode</h3><button onclick="closeBarcodeScannerModal()" class="p-2 rounded-lg hover:bg-navy-800 text-gray-400"><i data-lucide="x" class="w-5 h-5"></i></button>
+     </div>
+     <div id="barcode-scanner" class="rounded-xl overflow-hidden border-2 border-gold-500/30 mb-4" style="height:300px;"></div>
+     <div id="scanner-status" class="text-xs text-center text-gray-400 mb-4">
+      Align barcode within the frame
+     </div><button onclick="closeBarcodeScannerModal()" class="w-full bg-navy-800 hover:bg-navy-700 rounded-xl px-4 py-2.5 text-sm font-semibold text-gray-300 transition-colors">Close</button>
+    </div>
+   </div><!-- TOAST CONTAINER -->
+   <div id="toast-container" class="fixed top-4 right-4 z-50 space-y-2"></div>
+  </div>
+  <script>
+// ===== STATE =====
+let currentUser = null; // { role: 'owner'|'staff', name: string }
+let currentPage = 'books';
+let allRecords = [];
+let cart = [];
+let invModalType = 'opening';
+let deleteTarget = null;
+
+const USERS = { owner: { pass: 'owner123', name: 'Owner' }, staff: { pass: 'staff123', name: 'Staff' } };
+
+// Data helpers
+function getBooks() { return allRecords.filter(r => r.type === 'book'); }
+function getInventory() {
+  const today = new Date().toISOString().split('T')[0];
+  return allRecords.filter(r => r.type === 'inventory' && r.date === today);
+}
+function getTransactions() { return allRecords.filter(r => r.type === 'transaction'); }
+
+// ===== DEFAULT CONFIG =====
+const defaultConfig = {
+  store_name: 'Libruhan Book Shop',
+  store_tagline: 'Management System',
+  background_color: '#030614',
+  surface_color: '#0f1d52',
+  text_color: '#e5e7eb',
+  primary_action_color: '#1a2a6c',
+  accent_color: '#fbbf24'
+};
+
+// ===== ELEMENT SDK =====
+window.elementSdk.init({
+  defaultConfig,
+  onConfigChange: async (config) => {
+    const sn = config.store_name || defaultConfig.store_name;
+    const tl = config.store_tagline || defaultConfig.store_tagline;
+    const bg = config.background_color || defaultConfig.background_color;
+    const sf = config.surface_color || defaultConfig.surface_color;
+    const tc = config.text_color || defaultConfig.text_color;
+    const pa = config.primary_action_color || defaultConfig.primary_action_color;
+    const ac = config.accent_color || defaultConfig.accent_color;
+    const ff = config.font_family;
+    const fs = config.font_size;
+
+    document.getElementById('login-store-name').textContent = sn;
+    document.getElementById('login-tagline').textContent = tl;
+    document.getElementById('header-store-name').textContent = sn;
+
+    document.body.style.color = tc;
+    document.getElementById('login-page').style.background = `linear-gradient(135deg, ${bg} 0%, ${sf} 50%, ${bg} 100%)`;
+
+    document.querySelectorAll('.stat-card').forEach(el => { el.style.background = `linear-gradient(135deg, ${sf}, ${pa})`; });
+    document.querySelectorAll('.btn-gold').forEach(el => { el.style.background = `linear-gradient(135deg, ${ac}, ${ac})`; el.style.color = bg; });
+
+    if (ff) {
+      const stack = `${ff}, 'DM Sans', sans-serif`;
+      document.body.style.fontFamily = stack;
+      document.querySelectorAll('.font-display').forEach(el => { el.style.fontFamily = `${ff}, 'Playfair Display', serif`; });
+    }
+    if (fs) {
+      document.body.style.fontSize = `${fs}px`;
+      document.querySelectorAll('.font-display').forEach(el => { el.style.fontSize = `${fs * 1.5}px`; });
+    }
+  },
+  mapToCapabilities: (config) => ({
+    recolorables: [
+      { get: () => config.background_color || defaultConfig.background_color, set: v => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+      { get: () => config.surface_color || defaultConfig.surface_color, set: v => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+      { get: () => config.text_color || defaultConfig.text_color, set: v => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+      { get: () => config.primary_action_color || defaultConfig.primary_action_color, set: v => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+      { get: () => config.accent_color || defaultConfig.accent_color, set: v => { config.accent_color = v; window.elementSdk.setConfig({ accent_color: v }); } }
+    ],
+    borderables: [],
+    fontEditable: { get: () => config.font_family || 'DM Sans', set: v => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+    fontSizeable: { get: () => config.font_size || 14, set: v => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } }
+  }),
+  mapToEditPanelValues: (config) => new Map([
+    ['store_name', config.store_name || defaultConfig.store_name],
+    ['store_tagline', config.store_tagline || defaultConfig.store_tagline]
+  ])
+});
+
+// ===== DATA SDK =====
+(async () => {
+  const res = await window.dataSdk.init({
+    onDataChanged(data) {
+      allRecords = data;
+      // Seed sample book if no books exist
+      if (!data.some(r => r.type === 'book')) {
+        seedSampleBook();
+      }
+      refreshCurrentPage();
+    }
+  });
+  if (!res.isOk) console.error('Data SDK init failed');
+})();
+
+async function seedSampleBook() {
+  const result = await window.dataSdk.create({
+    type: 'book',
+    title: 'The Little Prince',
+    author: 'Antoine de Saint-Exupéry',
+    genre: 'Adult Fiction',
+    isbn: '978-0156012195',
+    publisher: 'Harvest Books',
+    price: 299.95,
+    sale_price: 0,
+    on_sale: false,
+    barcode: generateBarcode(),
+    current_stock: 15
+  });
+  if (result.isOk) {
+    console.log('Sample book created successfully');
+  }
+}
+
+// ===== AUTH =====
+function handleLogin() {
+  const user = document.getElementById('login-user').value.trim().toLowerCase();
+  const pass = document.getElementById('login-pass').value;
+  const errEl = document.getElementById('login-error');
+
+  if (USERS[user] && (pass === USERS[user].pass)) {
+    const role = user; // role is determined by username
+    currentUser = { role, name: USERS[user].name };
+    document.getElementById('login-page').classList.add('hidden');
+    document.getElementById('main-app').classList.remove('hidden');
+    document.getElementById('user-badge-text').textContent = `${currentUser.name} (${role})`;
+    refreshCurrentPage();
+    lucide.createIcons();
+    errEl.classList.add('hidden');
+  } else {
+    errEl.textContent = 'Invalid credentials. Try again.';
+    errEl.classList.remove('hidden');
+  }
+}
+
+function handleLogout() {
+  currentUser = null;
+  document.getElementById('main-app').classList.add('hidden');
+  document.getElementById('login-page').classList.remove('hidden');
+  document.getElementById('login-pass').value = '';
+}
+
+// ===== NAVIGATION =====
+function navigateTo(page) {
+  currentPage = page;
+  document.querySelectorAll('.page-content').forEach(p => p.classList.add('hidden'));
+  document.getElementById('page-' + page).classList.remove('hidden');
+  document.querySelectorAll('.sidebar-item').forEach(b => {
+    const isActive = b.dataset.page === page;
+    b.classList.toggle('active', isActive);
+    b.classList.toggle('text-gray-400', !isActive);
+  });
+  refreshCurrentPage();
+  // Close sidebar on mobile
+  if (window.innerWidth < 1024) document.getElementById('sidebar').classList.add('hidden');
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('hidden');
+}
+
+function refreshCurrentPage() {
+  if (currentPage === 'books') renderBooks();
+  else if (currentPage === 'pos') renderPosCart();
+  else if (currentPage === 'reports') renderReports();
+}
+
+// ===== TOAST =====
+function showToast(msg, type = 'success') {
+  const c = document.getElementById('toast-container');
+  const t = document.createElement('div');
+  const colors = type === 'success' ? 'bg-green-600' : type === 'error' ? 'bg-red-600' : 'bg-blue-600';
+  t.className = `toast ${colors} text-white px-4 py-3 rounded-xl shadow-lg text-sm font-medium max-w-sm`;
+  t.textContent = msg;
+  c.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+
+// ===== BARCODE SCANNER =====
+let qrScanner = null;
+let currentScannerContext = null; // 'pos' or 'inventory'
+
+function openBarcodeScannerForPOS() {
+  currentScannerContext = 'pos';
+  openBarcodeScanner();
+}
+
+function openBarcodeScannerForInventory() {
+  currentScannerContext = 'inventory';
+  openBarcodeScanner();
+}
+
+function openBarcodeScanner() {
+  document.getElementById('barcode-scanner-modal').classList.remove('hidden');
+  const el = document.getElementById('barcode-scanner');
+  el.innerHTML = '';
+  
+  qrScanner = new Html5Qrcode('barcode-scanner');
+  qrScanner.start(
+    { facingMode: 'environment' },
+    { fps: 10, qrbox: { width: 250, height: 250 } },
+    (decodedText) => {
+      handleBarcodeScanned(decodedText);
+    },
+    (error) => {}
+  ).catch(err => console.error('Camera start failed:', err));
+}
+
+function closeBarcodeScannerModal() {
+  if (qrScanner) {
+    qrScanner.stop().then(() => {
+      qrScanner.clear();
+      qrScanner = null;
+    }).catch(err => console.error('Failed to stop scanner:', err));
+  }
+  document.getElementById('barcode-scanner-modal').classList.add('hidden');
+  currentScannerContext = null;
+}
+
+function handleBarcodeScanned(barcode) {
+  const book = getBooks().find(b => b.barcode === barcode);
+  if (!book) {
+    document.getElementById('scanner-status').textContent = 'Barcode not found in system';
+    return;
+  }
+  
+  if (currentScannerContext === 'pos') {
+    // Add to POS cart
+    const today = new Date().toISOString().split('T')[0];
+    const inv = getInventory().find(i => i.book_id === book.__backendId && i.date === today);
+    if (inv) {
+      const rem = (inv.opening_stock || 0) + (inv.restocked || 0) - (inv.sold || 0);
+      if (rem > 0) {
+        addToCart(inv.__backendId);
+        document.getElementById('scanner-status').textContent = `✓ Added "${book.title}" to cart`;
+      } else {
+        document.getElementById('scanner-status').textContent = 'No stock available';
+      }
+    } else {
+      document.getElementById('scanner-status').textContent = 'Book not in today\'s inventory';
+    }
+  } else if (currentScannerContext === 'inventory') {
+    // Select book in inventory modal
+    document.getElementById('inv-book-select').value = book.__backendId;
+    document.getElementById('scanner-status').textContent = `✓ Selected "${book.title}"`;
+  }
+  
+  setTimeout(() => {
+    closeBarcodeScannerModal();
+  }, 1500);
+}
+
+// ===== BARCODE GENERATION =====
+function generateBarcode() {
+  return 'LB' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).substring(2, 5).toUpperCase();
+}
+
+function generateBarcodeImage(isbn, elementId) {
+  if (!isbn || !elementId) return;
+  try {
+    JsBarcode(`#${elementId}`, isbn, {
+      format: 'CODE128',
+      width: 2,
+      height: 50,
+      displayValue: true
+    });
+  } catch(e) {
+    console.error('Barcode generation failed:', e);
+  }
+}
+
+// ===== BOOK MANAGEMENT =====
+function showBookModal(editRecord) {
+  if (!currentUser) return;
+  const modal = document.getElementById('book-modal');
+  modal.classList.remove('hidden');
+  document.getElementById('book-modal-title').textContent = editRecord ? 'Edit Book' : 'Add New Book';
+  if (editRecord) {
+    document.getElementById('book-edit-id').value = editRecord.__backendId;
+    document.getElementById('bf-title').value = editRecord.title || '';
+    document.getElementById('bf-author').value = editRecord.author || '';
+    document.getElementById('bf-genre').value = editRecord.genre || '';
+    document.getElementById('bf-isbn').value = editRecord.isbn || '';
+    document.getElementById('bf-publisher').value = editRecord.publisher || '';
+    document.getElementById('bf-price').value = editRecord.price || '';
+    document.getElementById('bf-sale-price').value = editRecord.sale_price || '';
+    document.getElementById('bf-current-stock').value = editRecord.current_stock || 0;
+    document.getElementById('bf-on-sale').checked = !!editRecord.on_sale;
+    if (editRecord.isbn) generateBarcodeImage(editRecord.isbn, 'book-barcode-preview');
+  } else {
+    document.getElementById('book-edit-id').value = '';
+    document.getElementById('book-form').reset();
+    document.getElementById('bf-current-stock').value = '0';
+    document.getElementById('book-barcode-preview').innerHTML = '';
+  }
+  // Listen for ISBN changes to update barcode preview
+  document.getElementById('bf-isbn').addEventListener('input', function() {
+    if (this.value.trim()) {
+      generateBarcodeImage(this.value, 'book-barcode-preview');
+    } else {
+      document.getElementById('book-barcode-preview').innerHTML = '';
+    }
+  });
+  lucide.createIcons();
+}
+
+function editBook(id) {
+  if (!currentUser) { showToast('Not authorized', 'error'); return; }
+  const b = allRecords.find(r => r.__backendId === id);
+  if (b) showBookModal(b);
+}
+
+function confirmDeleteBook(id) {
+  if (!currentUser || currentUser.role !== 'owner') { showToast('Only owners can delete books', 'error'); return; }
+  deleteTarget = id;
+  document.getElementById('delete-modal').classList.remove('hidden');
+  document.getElementById('confirm-delete-btn').onclick = async () => {
+    const rec = allRecords.find(r => r.__backendId === id);
+    if (rec) {
+      const r = await window.dataSdk.delete(rec);
+      if (r.isOk) showToast('Book deleted');
+      else showToast('Failed to delete', 'error');
+    }
+    closeDeleteModal();
+  };
+  lucide.createIcons();
+}
+
+function closeBookModal() { document.getElementById('book-modal').classList.add('hidden'); }
+
+async function saveBook() {
+  const title = document.getElementById('bf-title').value.trim();
+  const author = document.getElementById('bf-author').value.trim();
+  const genre = document.getElementById('bf-genre').value;
+  const price = parseFloat(document.getElementById('bf-price').value);
+  const currentStock = parseInt(document.getElementById('bf-current-stock').value) || 0;
+  if (!title || !author || !genre || isNaN(price)) { showToast('Please fill required fields', 'error'); return; }
+
+  const btn = document.getElementById('book-save-btn');
+  btn.disabled = true; btn.textContent = 'Saving...';
+
+  const data = {
+    type: 'book',
+    title,
+    author,
+    genre,
+    isbn: document.getElementById('bf-isbn').value.trim(),
+    publisher: document.getElementById('bf-publisher').value.trim(),
+    price,
+    sale_price: parseFloat(document.getElementById('bf-sale-price').value) || 0,
+    on_sale: document.getElementById('bf-on-sale').checked,
+    barcode: generateBarcode(),
+    current_stock: currentStock
+  };
+
+  const editId = document.getElementById('book-edit-id').value;
+  let result;
+  if (editId) {
+    const existing = allRecords.find(r => r.__backendId === editId);
+    if (existing) {
+      result = await window.dataSdk.update({ ...existing, ...data, barcode: existing.barcode });
+    }
+  } else {
+    if (allRecords.length >= 999) { showToast('Data limit reached (999 records)', 'error'); btn.disabled = false; btn.textContent = 'Save Book'; return; }
+    result = await window.dataSdk.create(data);
+  }
+
+  btn.disabled = false; btn.textContent = 'Save Book';
+  if (result && result.isOk) { showToast(editId ? 'Book updated!' : 'Book added!'); closeBookModal(); }
+  else showToast('Failed to save book', 'error');
+}
+
+function renderBooks() {
+  const books = getBooks();
+  const search = (document.getElementById('book-search')?.value || '').toLowerCase();
+  const filtered = books.filter(b => !search || (b.title || '').toLowerCase().includes(search) || (b.author || '').toLowerCase().includes(search) || (b.isbn || '').toLowerCase().includes(search));
+  const isOwner = currentUser && currentUser.role === 'owner';
+
+  // Stats
+  document.getElementById('stat-total-books').textContent = books.length;
+  document.getElementById('stat-on-sale').textContent = books.filter(b => b.on_sale).length;
+  const genres = new Set(books.map(b => b.genre).filter(Boolean));
+  document.getElementById('stat-genres').textContent = genres.size;
+  const avgP = books.length ? books.reduce((s, b) => s + (b.price || 0), 0) / books.length : 0;
+  document.getElementById('stat-avg-price').textContent = '₱' + avgP.toFixed(0);
+
+  const tbody = document.getElementById('books-table-body');
+  if (!filtered.length) {
+    tbody.innerHTML = `<tr><td colspan="7" class="px-4 py-12 text-center text-gray-500">${search ? 'No matching books found' : 'No books yet. Add your first book!'}</td></tr>`;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(b => {
+    const deleteBtn = isOwner ? `<button onclick="confirmDeleteBook('${b.__backendId}')" class="p-1.5 rounded-lg hover:bg-red-500/20 text-red-400 hover:text-red-300 transition-colors" title="Delete book"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : '';
+    const actions = `<button onclick="editBook('${b.__backendId}')" class="p-1.5 rounded-lg hover:bg-gold-500/20 text-gold-400 hover:text-gold-300 transition-colors" title="Edit book details"><i data-lucide="pencil" class="w-4 h-4"></i></button>${deleteBtn}`;
+    return `
+    <tr class="border-t border-navy-700/20 hover:bg-navy-800/30 transition-colors">
+      <td class="px-4 py-3">
+        <div class="font-medium text-white text-sm">${esc(b.title)}</div>
+        <div class="text-xs text-gray-500 sm:hidden">${esc(b.author)}</div>
+      </td>
+      <td class="px-4 py-3 text-sm text-gray-300 hidden sm:table-cell">${esc(b.author)}</td>
+      <td class="px-4 py-3 hidden md:table-cell"><span class="text-xs bg-navy-700 rounded-full px-2 py-0.5 text-gray-300">${esc(b.genre)}</span></td>
+      <td class="px-4 py-3 text-sm">
+        ${b.on_sale ? `<span class="line-through text-gray-500">₱${(b.price||0).toFixed(2)}</span> <span class="text-gold-400 font-semibold">₱${(b.sale_price||0).toFixed(2)}</span>` : `<span class="text-white font-medium">₱${(b.price||0).toFixed(2)}</span>`}
+      </td>
+      <td class="px-4 py-3 text-xs text-gray-400 hidden lg:table-cell font-mono">${esc(b.isbn || b.barcode)}</td>
+      <td class="px-4 py-3">${b.on_sale ? '<span class="text-xs bg-gold-500/20 text-gold-400 rounded-full px-2 py-0.5 font-medium">Sale</span>' : '<span class="text-xs bg-navy-700 text-gray-400 rounded-full px-2 py-0.5">Regular</span>'}</td>
+      <td class="px-4 py-3">
+        <div class="flex gap-1">
+          ${actions}
+        </div>
+      </td>
+    </tr>
+  `;
+  }).join('');
+  lucide.createIcons();
+}
+
+function closeDeleteModal() { document.getElementById('delete-modal').classList.add('hidden'); deleteTarget = null; }
+
+// ===== POS =====
+function searchPosBooks() {
+  const q = document.getElementById('pos-barcode').value.trim().toLowerCase();
+  const res = document.getElementById('pos-search-results');
+  if (!q) { res.classList.add('hidden'); return; }
+  
+  // Search books from Book Management
+  const books = getBooks().filter(b => 
+    (b.title || '').toLowerCase().includes(q) || 
+    (b.barcode || '').toLowerCase().includes(q) ||
+    (b.isbn || '').toLowerCase().includes(q) ||
+    (b.author || '').toLowerCase().includes(q)
+  );
+  
+  if (!books.length) { 
+    res.innerHTML = '<div class="text-sm text-gray-500 p-2">No matching books found</div>'; 
+    res.classList.remove('hidden'); 
+    return; 
+  }
+  
+  res.innerHTML = books.map(b => {
+    const effectivePrice = b.on_sale ? (b.sale_price || b.price) : b.price;
+    return `<button onclick="addToCart('${b.__backendId}')" class="w-full text-left bg-navy-800 hover:bg-navy-700 rounded-xl p-3 flex items-center justify-between transition-colors">
+      <div><div class="text-sm font-medium text-white">${esc(b.title)}</div><div class="text-xs text-gray-500">${esc(b.author)} • ${esc(b.barcode)}</div></div>
+      <span class="text-sm font-semibold text-gold-400">₱${(effectivePrice||0).toFixed(2)}</span>
+    </button>`;
+  }).join('');
+  res.classList.remove('hidden');
+}
+
+function addToCart(bookId) {
+  const book = allRecords.find(r => r.__backendId === bookId && r.type === 'book');
+  if (!book) return;
+  
+  // Check if stock is available
+  if ((book.current_stock || 0) <= 0) {
+    showToast('Out of stock', 'error');
+    return;
+  }
+  
+  const existing = cart.find(c => c.bookId === bookId);
+  if (existing) {
+    if (existing.qty < (book.current_stock || 0)) existing.qty++;
+    else showToast('Cannot exceed available stock', 'error');
+  } else {
+    const effectivePrice = book.on_sale ? (book.sale_price || book.price) : book.price;
+    const originalPrice = book.price || 0;
+    cart.push({ bookId, title: book.title, price: effectivePrice, originalPrice, qty: 1, on_sale: book.on_sale });
+  }
+  document.getElementById('pos-barcode').value = '';
+  document.getElementById('pos-search-results').classList.add('hidden');
+  renderPosCart();
+}
+
+function updateCartQty(idx, delta) {
+  const item = cart[idx];
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart.splice(idx, 1);
+  renderPosCart();
+}
+
+function toggleCashInput() {
+  const paymentMethod = document.getElementById('pos-payment').value;
+  const cashGroup = document.getElementById('cash-input-group');
+  if (paymentMethod === 'Cash') {
+    cashGroup.classList.remove('hidden');
+    document.getElementById('cash-given').focus();
+  } else {
+    cashGroup.classList.add('hidden');
+    document.getElementById('cash-given').value = '';
+    document.getElementById('change-display').textContent = '₱0.00';
+    document.getElementById('change-warning').textContent = '';
+  }
+}
+
+function calculateChange() {
+  const total = parseFloat(document.getElementById('pos-total').textContent.replace('₱', '')) || 0;
+  const cashGiven = parseFloat(document.getElementById('cash-given').value) || 0;
+  const change = cashGiven - total;
+  
+  const changeDisplay = document.getElementById('change-display');
+  const warning = document.getElementById('change-warning');
+  
+  if (change < 0) {
+    changeDisplay.textContent = '₱' + Math.abs(change).toFixed(2);
+    changeDisplay.classList.remove('text-gold-400');
+    changeDisplay.classList.add('text-red-400');
+    warning.textContent = 'Insufficient cash';
+  } else {
+    changeDisplay.textContent = '₱' + change.toFixed(2);
+    changeDisplay.classList.remove('text-red-400');
+    changeDisplay.classList.add('text-gold-400');
+    warning.textContent = '';
+  }
+}
+
+function renderPosCart() {
+  const el = document.getElementById('pos-cart');
+  if (!cart.length) {
+    el.innerHTML = '<div class="text-center text-gray-500 py-8 text-sm">Scan a barcode or search to add items</div>';
+    document.getElementById('pos-subtotal').textContent = '₱0.00';
+    document.getElementById('pos-discount').textContent = '-₱0.00';
+    document.getElementById('pos-total').textContent = '₱0.00';
+    return;
+  }
+  let subtotal = 0, discount = 0;
+  el.innerHTML = cart.map((c, i) => {
+    const lineTotal = c.price * c.qty;
+    const lineDiscount = c.on_sale ? (c.originalPrice - c.price) * c.qty : 0;
+    subtotal += c.originalPrice * c.qty;
+    discount += lineDiscount;
+    return `<div class="flex items-center gap-3 bg-navy-800 rounded-xl p-3">
+      <div class="flex-1 min-w-0">
+        <div class="text-sm font-medium text-white truncate">${esc(c.title)}</div>
+        <div class="text-xs text-gray-500">₱${c.price.toFixed(2)} each${c.on_sale ? ' (sale)' : ''}</div>
+      </div>
+      <div class="flex items-center gap-2">
+        <button onclick="updateCartQty(${i},-1)" class="w-7 h-7 rounded-lg bg-navy-700 hover:bg-navy-600 flex items-center justify-center text-white text-sm font-bold transition-colors">−</button>
+        <span class="text-sm font-semibold text-white w-6 text-center">${c.qty}</span>
+        <button onclick="updateCartQty(${i},1)" class="w-7 h-7 rounded-lg bg-navy-700 hover:bg-navy-600 flex items-center justify-center text-white text-sm font-bold transition-colors">+</button>
+      </div>
+      <span class="text-sm font-semibold text-gold-400 w-20 text-right">₱${lineTotal.toFixed(2)}</span>
+    </div>`;
+  }).join('');
+
+  document.getElementById('pos-subtotal').textContent = '₱' + subtotal.toFixed(2);
+  document.getElementById('pos-discount').textContent = '-₱' + discount.toFixed(2);
+  document.getElementById('pos-total').textContent = '₱' + (subtotal - discount).toFixed(2);
+}
+
+async function processCheckout() {
+  if (!cart.length) { showToast('Cart is empty', 'error'); return; }
+  if (allRecords.length >= 999) { showToast('Data limit reached', 'error'); return; }
+
+  const payment = document.getElementById('pos-payment').value;
+  
+  // Validate cash payment
+  if (payment === 'Cash') {
+    const cashGiven = parseFloat(document.getElementById('cash-given').value) || 0;
+    if (cashGiven <= 0) { showToast('Please enter cash amount', 'error'); return; }
+    const total = parseFloat(document.getElementById('pos-total').textContent.replace('₱', '')) || 0;
+    if (cashGiven < total) { showToast('Insufficient cash', 'error'); return; }
+  }
+
+  let subtotal = 0, discount = 0;
+  const items = cart.map(c => {
+    subtotal += c.originalPrice * c.qty;
+    if (c.on_sale) discount += (c.originalPrice - c.price) * c.qty;
+    return { title: c.title, bookId: c.bookId, qty: c.qty, price: c.price, originalPrice: c.originalPrice };
+  });
+  const total = subtotal - discount;
+  const cashGiven = payment === 'Cash' ? parseFloat(document.getElementById('cash-given').value) || 0 : 0;
+  const change = payment === 'Cash' ? cashGiven - total : 0;
+  const txId = 'TX' + Date.now().toString(36).toUpperCase();
+
+  // Save transaction and update stock
+  const res = await window.dataSdk.create({
+    type: 'transaction',
+    transaction_id: txId,
+    items_json: JSON.stringify(items),
+    subtotal, discount, total,
+    payment_method: payment,
+    timestamp: new Date().toISOString(),
+    date: new Date().toISOString().split('T')[0]
+  });
+
+  if (!res.isOk) { showToast('Checkout failed', 'error'); return; }
+
+  // Update stock for each book
+  for (const item of items) {
+    const book = allRecords.find(b => b.__backendId === item.bookId && b.type === 'book');
+    if (book) {
+      const newStock = (book.current_stock || 0) - item.qty;
+      await window.dataSdk.update({ ...book, current_stock: newStock });
+    }
+  }
+
+  // Show receipt with change info
+  showReceipt(txId, items, subtotal, discount, total, payment, cashGiven, change);
+  cart = [];
+  document.getElementById('cash-given').value = '';
+  renderPosCart();
+  showToast('Transaction complete!');
+}
+
+function showReceipt(txId, items, subtotal, discount, total, payment, cashGiven = 0, change = 0) {
+  const storeName = window.elementSdk.config.store_name || defaultConfig.store_name;
+  const now = new Date();
+  const isCash = payment === 'Cash';
+  
+  document.getElementById('receipt-content').innerHTML = `
+    <div class="border-b border-gray-200 pb-3 mb-3">
+      <h3 class="font-bold text-lg">${esc(storeName)}</h3>
+      <p class="text-xs text-gray-500">Official Receipt</p>
+    </div>
+    <div class="text-xs text-gray-500 mb-3">
+      <p>TX#: ${txId}</p>
+      <p>${now.toLocaleDateString()} ${now.toLocaleTimeString()}</p>
+    </div>
+    <div class="border-b border-gray-200 pb-3 mb-3 space-y-1">
+      ${items.map(i => `<div class="flex justify-between text-sm"><span>${esc(i.title)} x${i.qty}</span><span>₱${(i.price * i.qty).toFixed(2)}</span></div>`).join('')}
+    </div>
+    <div class="space-y-1 text-sm">
+      <div class="flex justify-between"><span>Subtotal</span><span>₱${subtotal.toFixed(2)}</span></div>
+      ${discount > 0 ? `<div class="flex justify-between text-green-600"><span>Discount</span><span>-₱${discount.toFixed(2)}</span></div>` : ''}
+      <div class="flex justify-between font-bold text-lg border-t border-gray-200 pt-2 mt-2"><span>Total</span><span>₱${total.toFixed(2)}</span></div>
+      <div class="flex justify-between text-xs text-gray-500 mt-2"><span>Payment</span><span>${payment}</span></div>
+      ${isCash ? `
+        <div class="flex justify-between text-xs text-gray-500"><span>Cash Given</span><span>₱${cashGiven.toFixed(2)}</span></div>
+        <div class="flex justify-between font-semibold text-green-600 pt-1 border-t border-gray-200"><span>Change</span><span>₱${change.toFixed(2)}</span></div>
+      ` : ''}
+    </div>
+    <p class="text-xs text-gray-400 mt-4">Thank you for your purchase!</p>
+    <button onclick="printReceipt()" class="w-full mt-4 bg-navy-900 text-white rounded-lg px-3 py-2 text-xs font-semibold hover:bg-navy-800 transition-colors flex items-center justify-center gap-1">
+      <i data-lucide="printer" class="w-3 h-3"></i> Print Receipt
+    </button>
+  `;
+  document.getElementById('receipt-modal').classList.remove('hidden');
+  lucide.createIcons();
+}
+
+function printReceipt() {
+  window.print();
+}
+
+// ===== REPORTS =====
+function switchReportTab(tab) {
+  document.querySelectorAll('.report-tab').forEach(b => { b.classList.remove('bg-gold-500', 'text-navy-950'); b.classList.add('bg-navy-800', 'text-gray-400'); });
+  event.target.classList.remove('bg-navy-800', 'text-gray-400');
+  event.target.classList.add('bg-gold-500', 'text-navy-950');
+  document.querySelectorAll('.report-section').forEach(s => s.classList.add('hidden'));
+  document.getElementById('report-' + tab).classList.remove('hidden');
+}
+
+function renderReports() {
+  if (!document.getElementById('report-inventory-report').classList.contains('hidden')) {
+    renderInventoryReport();
+  } else if (!document.getElementById('report-sales-category').classList.contains('hidden')) {
+    renderSalesCategoryReport();
+  } else if (!document.getElementById('report-top-selling').classList.contains('hidden')) {
+    renderTopSellingReport();
+  } else if (!document.getElementById('report-low-stock').classList.contains('hidden')) {
+    renderLowStockReport();
+  } else if (!document.getElementById('report-transactions').classList.contains('hidden')) {
+    renderTransactionsReport();
+  } else {
+    renderFinancialSummary();
+  }
+}
+
+function renderFinancialSummary() {
+  const txs = getTransactions();
+  let totalSales = 0, cashTotal = 0, cardTotal = 0, gcashTotal = 0;
+  txs.forEach(t => {
+    totalSales += (t.total || 0);
+    if (t.payment_method === 'Cash') cashTotal += (t.total || 0);
+    else if (t.payment_method === 'Card') cardTotal += (t.total || 0);
+    else if (t.payment_method === 'GCash') gcashTotal += (t.total || 0);
+  });
+  const el = document.getElementById('report-financial-summary');
+  el.innerHTML = `<div class="p-6">
+    <h3 class="font-display text-lg font-bold text-white mb-6">End of Day Financial Summary</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+      <div class="stat-card rounded-xl p-4 border border-navy-600/30">
+        <p class="text-gray-400 text-xs uppercase tracking-wider">Total Sales</p>
+        <p class="text-2xl font-bold text-gold-400 mt-2">₱${totalSales.toFixed(2)}</p>
+      </div>
+      <div class="stat-card rounded-xl p-4 border border-navy-600/30">
+        <p class="text-gray-400 text-xs uppercase tracking-wider">Cash</p>
+        <p class="text-2xl font-bold text-blue-400 mt-2">₱${cashTotal.toFixed(2)}</p>
+        <p class="text-xs text-gray-500 mt-1">${txs.filter(t => t.payment_method === 'Cash').length} transactions</p>
+      </div>
+      <div class="stat-card rounded-xl p-4 border border-navy-600/30">
+        <p class="text-gray-400 text-xs uppercase tracking-wider">Card</p>
+        <p class="text-2xl font-bold text-green-400 mt-2">₱${cardTotal.toFixed(2)}</p>
+        <p class="text-xs text-gray-500 mt-1">${txs.filter(t => t.payment_method === 'Card').length} transactions</p>
+      </div>
+      <div class="stat-card rounded-xl p-4 border border-navy-600/30">
+        <p class="text-gray-400 text-xs uppercase tracking-wider">GCash</p>
+        <p class="text-2xl font-bold text-purple-400 mt-2">₱${gcashTotal.toFixed(2)}</p>
+        <p class="text-xs text-gray-500 mt-1">${txs.filter(t => t.payment_method === 'GCash').length} transactions</p>
+      </div>
+    </div>
+    <div class="bg-navy-800/50 rounded-xl p-4 border border-navy-700/30">
+      <h4 class="text-sm font-semibold text-white mb-3">Payment Breakdown</h4>
+      <div class="space-y-3">
+        <div>
+          <div class="flex justify-between text-sm mb-1">
+            <span class="text-gray-300">Cash</span>
+            <span class="text-blue-400 font-semibold">₱${cashTotal.toFixed(2)}</span>
+          </div>
+          <div class="w-full bg-navy-700 rounded-full h-2"><div class="bg-blue-500 h-2 rounded-full" style="width:${totalSales > 0 ? (cashTotal/totalSales*100).toFixed(1) : 0}%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-sm mb-1">
+            <span class="text-gray-300">Card</span>
+            <span class="text-green-400 font-semibold">₱${cardTotal.toFixed(2)}</span>
+          </div>
+          <div class="w-full bg-navy-700 rounded-full h-2"><div class="bg-green-500 h-2 rounded-full" style="width:${totalSales > 0 ? (cardTotal/totalSales*100).toFixed(1) : 0}%"></div></div>
+        </div>
+        <div>
+          <div class="flex justify-between text-sm mb-1">
+            <span class="text-gray-300">GCash</span>
+            <span class="text-purple-400 font-semibold">₱${gcashTotal.toFixed(2)}</span>
+          </div>
+          <div class="w-full bg-navy-700 rounded-full h-2"><div class="bg-purple-500 h-2 rounded-full" style="width:${totalSales > 0 ? (gcashTotal/totalSales*100).toFixed(1) : 0}%"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderInventoryReport() {
+  const inv = getInventory();
+  const books = getBooks();
+  const bookMap = {};
+  
+  // Build map of books with their current stock from Books Management
+  let totalStock = 0, lowStockCount = 0, outOfStockCount = 0;
+  books.forEach(b => {
+    const stock = b.current_stock || 0;
+    totalStock += stock;
+    if (stock <= 0) outOfStockCount++;
+    else if (stock <= 10) lowStockCount++;
+    
+    const bookInv = inv.find(i => i.book_id === b.__backendId);
+    const remaining = bookInv ? (bookInv.opening_stock || 0) + (bookInv.restocked || 0) - (bookInv.sold || 0) : 0;
+    bookMap[b.__backendId] = {
+      title: b.title,
+      genre: b.genre || 'Uncategorized',
+      opening: bookInv ? (bookInv.opening_stock || 0) : 0,
+      restocked: bookInv ? (bookInv.restocked || 0) : 0,
+      sold: bookInv ? (bookInv.sold || 0) : 0,
+      remaining,
+      currentStock: stock
+    };
+  });
+  
+  const el = document.getElementById('report-inventory-report');
+  if (!Object.keys(bookMap).length) { el.innerHTML = '<div class="p-8 text-center text-gray-500">No books in catalog</div>'; return; }
+  
+  el.innerHTML = `
+    <div class="p-6">
+      <h3 class="font-display text-lg font-bold text-white mb-4">Inventory Overview</h3>
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+        <div class="stat-card rounded-xl p-4 border border-navy-600/30">
+          <p class="text-gray-400 text-xs uppercase tracking-wider">Total Items</p>
+          <p class="text-2xl font-bold text-white mt-2">${totalStock}</p>
+        </div>
+        <div class="stat-card rounded-xl p-4 border border-navy-600/30">
+          <p class="text-gray-400 text-xs uppercase tracking-wider">Books in Stock</p>
+          <p class="text-2xl font-bold text-green-400 mt-2">${books.filter(b => (b.current_stock || 0) > 10).length}</p>
+        </div>
+        <div class="stat-card rounded-xl p-4 border border-navy-600/30">
+          <p class="text-gray-400 text-xs uppercase tracking-wider">Low Stock</p>
+          <p class="text-2xl font-bold text-yellow-400 mt-2">${lowStockCount}</p>
+        </div>
+        <div class="stat-card rounded-xl p-4 border border-navy-600/30">
+          <p class="text-gray-400 text-xs uppercase tracking-wider">Out of Stock</p>
+          <p class="text-2xl font-bold text-red-400 mt-2">${outOfStockCount}</p>
+        </div>
+      </div>
+      <h3 class="font-display text-lg font-bold text-white mb-4">Daily Inventory Tracking</h3>
+      <table class="w-full text-sm"><thead><tr class="bg-navy-800/80 text-left">
+        <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase">Book Title</th>
+        <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase text-center hidden sm:table-cell">Genre</th>
+        <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase text-center">Opening Stock</th>
+        <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase text-center">Restocked</th>
+        <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase text-center">Items Sold</th>
+        <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase text-center">Remaining</th>
+        <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase text-center hidden lg:table-cell">Current Stock</th>
+      </tr></thead><tbody>${Object.entries(bookMap).map(([id, b]) => `<tr class="border-t border-navy-700/20 hover:bg-navy-800/30">
+        <td class="px-4 py-3 font-medium text-white">${esc(b.title)}</td>
+        <td class="px-4 py-3 text-center text-xs text-gray-400 hidden sm:table-cell">${esc(b.genre)}</td>
+        <td class="px-4 py-3 text-center">${b.opening}</td>
+        <td class="px-4 py-3 text-center text-blue-400">${b.restocked}</td>
+        <td class="px-4 py-3 text-center text-gold-400">${b.sold}</td>
+        <td class="px-4 py-3 text-center font-semibold ${b.remaining <= 0 ? 'text-red-400' : 'text-green-400'}">${b.remaining}</td>
+        <td class="px-4 py-3 text-center hidden lg:table-cell font-semibold ${b.currentStock <= 0 ? 'text-red-400' : b.currentStock <= 10 ? 'text-yellow-400' : 'text-green-400'}">${b.currentStock}</td>
+      </tr>`).join('')}</tbody></table>
+    </div>
+  `;
+}
+
+function renderSalesCategoryReport() {
+  const txs = getTransactions();
+  const cats = {};
+  const bookMap = {};
+  getBooks().forEach(b => { bookMap[b.title] = b.genre || 'Uncategorized'; });
+  txs.forEach(t => {
+    try {
+      JSON.parse(t.items_json || '[]').forEach(item => {
+        const g = bookMap[item.title] || 'Uncategorized';
+        if (!cats[g]) cats[g] = 0;
+        cats[g] += item.price * item.qty;
+      });
+    } catch(e) {}
+  });
+  const el = document.getElementById('report-sales-category');
+  if (!Object.keys(cats).length) { el.innerHTML = '<div class="p-8 text-center text-gray-500">No sales data yet</div>'; return; }
+  const sorted = Object.entries(cats).sort((a, b) => b[1] - a[1]);
+  const max = sorted[0][1] || 1;
+  el.innerHTML = `<div class="p-4 space-y-3">${sorted.map(([g, v]) => `
+    <div><div class="flex justify-between text-sm mb-1"><span class="text-white font-medium">${esc(g)}</span><span class="text-gold-400 font-semibold">₱${v.toFixed(2)}</span></div>
+    <div class="w-full bg-navy-800 rounded-full h-2"><div class="bg-gradient-to-r from-gold-500 to-gold-400 h-2 rounded-full" style="width:${(v/max*100).toFixed(1)}%"></div></div></div>
+  `).join('')}</div>`;
+}
+
+function renderTopSellingReport() {
+  const txs = getTransactions();
+  const books = {};
+  txs.forEach(t => {
+    try {
+      JSON.parse(t.items_json || '[]').forEach(item => {
+        if (!books[item.title]) books[item.title] = { qty: 0, revenue: 0 };
+        books[item.title].qty += item.qty;
+        books[item.title].revenue += item.price * item.qty;
+      });
+    } catch(e) {}
+  });
+  const el = document.getElementById('report-top-selling');
+  const sorted = Object.entries(books).sort((a, b) => b[1].qty - a[1].qty).slice(0, 10);
+  if (!sorted.length) { el.innerHTML = '<div class="p-8 text-center text-gray-500">No sales data yet</div>'; return; }
+  el.innerHTML = `<table class="w-full text-sm"><thead><tr class="bg-navy-800/80">
+    <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase text-left">#</th>
+    <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase text-left">Book</th>
+    <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase text-center">Qty Sold</th>
+    <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase text-right">Revenue</th>
+  </tr></thead><tbody>${sorted.map(([t, d], i) => `<tr class="border-t border-navy-700/20">
+    <td class="px-4 py-3"><span class="w-6 h-6 rounded-full ${i < 3 ? 'bg-gold-500 text-navy-950' : 'bg-navy-700 text-gray-400'} inline-flex items-center justify-center text-xs font-bold">${i+1}</span></td>
+    <td class="px-4 py-3 font-medium text-white">${esc(t)}</td>
+    <td class="px-4 py-3 text-center text-gold-400 font-semibold">${d.qty}</td>
+    <td class="px-4 py-3 text-right text-white">₱${d.revenue.toFixed(2)}</td>
+  </tr>`).join('')}</tbody></table>`;
+}
+
+function renderLowStockReport() {
+  const books = getBooks().filter(b => (b.current_stock || 0) <= 10).sort((a, b) => (a.current_stock || 0) - (b.current_stock || 0));
+  const el = document.getElementById('report-low-stock');
+  if (!books.length) { el.innerHTML = '<div class="p-8 text-center text-gray-500">No low stock items</div>'; return; }
+  el.innerHTML = `<table class="w-full text-sm"><thead><tr class="bg-navy-800/80">
+    <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase text-left">Book</th>
+    <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase text-center">Current Stock</th>
+    <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase text-center">Status</th>
+  </tr></thead><tbody>${books.map(b => {
+    const stock = b.current_stock || 0;
+    const isOutOfStock = stock <= 0;
+    return `<tr class="border-t border-navy-700/20">
+      <td class="px-4 py-3 font-medium text-white">${esc(b.title)}</td>
+      <td class="px-4 py-3 text-center font-bold ${isOutOfStock ? 'text-red-400' : 'text-yellow-400'}">${stock}</td>
+      <td class="px-4 py-3 text-center"><span class="text-xs rounded-full px-2 py-0.5 font-medium ${isOutOfStock ? 'bg-red-500/20 text-red-400' : 'bg-yellow-500/20 text-yellow-400'}">${isOutOfStock ? 'Out of Stock' : 'Low Stock'}</span></td>
+    </tr>`;
+  }).join('')}</tbody></table>`;
+}
+
+function renderTransactionsReport() {
+  const txs = getTransactions().sort((a, b) => (b.timestamp || '').localeCompare(a.timestamp || '')).slice(0, 20);
+  const el = document.getElementById('report-transactions');
+  if (!txs.length) { el.innerHTML = '<div class="p-8 text-center text-gray-500">No transactions yet</div>'; return; }
+  el.innerHTML = `<table class="w-full text-sm"><thead><tr class="bg-navy-800/80">
+    <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase text-left">TX ID</th>
+    <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase text-left hidden sm:table-cell">Date</th>
+    <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase text-center hidden md:table-cell">Items</th>
+    <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase text-center">Payment</th>
+    <th class="px-4 py-3 text-xs font-semibold text-gray-400 uppercase text-right">Total</th>
+  </tr></thead><tbody>${txs.map(t => {
+    let itemCount = 0;
+    try { itemCount = JSON.parse(t.items_json || '[]').reduce((s, i) => s + i.qty, 0); } catch(e) {}
+    return `<tr class="border-t border-navy-700/20">
+      <td class="px-4 py-3 font-mono text-xs text-gray-400">${esc(t.transaction_id)}</td>
+      <td class="px-4 py-3 text-xs text-gray-400 hidden sm:table-cell">${t.timestamp ? new Date(t.timestamp).toLocaleString() : ''}</td>
+      <td class="px-4 py-3 text-center hidden md:table-cell">${itemCount}</td>
+      <td class="px-4 py-3 text-center"><span class="text-xs bg-navy-700 rounded-full px-2 py-0.5">${esc(t.payment_method)}</span></td>
+      <td class="px-4 py-3 text-right font-semibold text-gold-400">₱${(t.total || 0).toFixed(2)}</td>
+    </tr>`;
+  }).join('')}</tbody></table>`;
+}
+
+function printReport() {
+  window.print();
+}
+
+// ===== UTILS =====
+function esc(s) { const d = document.createElement('div'); d.textContent = s || ''; return d.innerHTML; }
+
+// Init icons
+lucide.createIcons();
+</script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9f38c692f5a9bc46',t:'MTc3NzQwNzcxMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
